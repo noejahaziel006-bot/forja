@@ -1,0 +1,82 @@
+{
+  "name": "FORJA · Sistema Jahaziel v3 — UNAM Área 3 · Fe · Disciplina · Mentor IA",
+  "short_name": "FORJA v3",
+  "description": "Sistema diario de fe, estudio UNAM Área 3, disciplina, Dopamenu, energía, filosofía y Mentor IA.",
+  "lang": "es-MX",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0D12",
+  "theme_color": "#0A0D12",
+  "categories": [
+    "productivity",
+    "education",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mentor IA · Forja",
+      "short_name": "Mentor IA",
+      "description": "Abrir el chat con el Mentor IA.",
+      "url": "./#mentor",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Sistema UNAM · Área 3",
+      "short_name": "UNAM Á3",
+      "description": "Ir al temporizador y tabla retrospectiva.",
+      "url": "./#unam",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Ancla con Dios",
+      "short_name": "Dios",
+      "description": "Abrir tu cita diaria y registro.",
+      "url": "./#dios",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

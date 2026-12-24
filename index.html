@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0D12" id="metaThemeColor" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FORJA · Jahaziel" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <title>FORJA · Sistema Jahaziel — UNAM Área 3 · Fe · Disciplina · Mentor IA</title>
+
+  <!-- Google Fonts: Editorial & Técnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #0A0D12;
+      --bg-elev: #0E131B;
+      --surface: #131924;
+      --surface-2: #1A2231;
+      --surface-3: #222C3F;
+      --border: #273247;
+      --border-soft: rgba(255, 255, 255, 0.06);
+
+      --text: #F1F5F9;
+      --text-2: #CBD5E1;
+      --muted: #94A3B8;
+
+      --gold: #D4A359;
+      --gold-hi: #E5BD7B;
+      --gold-soft: rgba(212, 163, 89, 0.13);
+      --gold-border: rgba(212, 163, 89, 0.36);
+
+      --unam: #3B82F6;
+      --unam-hi: #60A5FA;
+      --unam-soft: rgba(59, 130, 246, 0.13);
+      --unam-border: rgba(96, 165, 250, 0.32);
+
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.13);
+      --green-border: rgba(34, 197, 94, 0.32);
+
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.13);
+      --amber-border: rgba(245, 158, 11, 0.34);
+
+      --coral: #EF4444;
+      --coral-soft: rgba(239, 68, 68, 0.13);
+      --coral-border: rgba(239, 68, 68, 0.36);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius: 16px;
+      --radius-sm: 11px;
+      --sidebar-w: 266px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F6F2E9;
+      --bg-elev: #EDE7DA;
+      --surface: #FFFFFF;
+      --surface-2: #F4EFE5;
+      --surface-3: #E6DECE;
+      --border: #D9CFBC;
+      --border-soft: rgba(22, 27, 38, 0.06);
+
+      --text: #161A24;
+      --text-2: #334155;
+      --muted: #64748B;
+
+      --gold: #9F6F24;
+      --gold-hi: #875B19;
+      --gold-soft: rgba(159, 111, 36, 0.10);
+      --gold-border: rgba(159, 111, 36, 0.34);
+
+      --unam: #2563EB;
+      --unam-hi: #1D4ED8;
+      --unam-soft: rgba(37, 99, 235, 0.09);
+      --unam-border: rgba(37, 99, 235, 0.28);
+
+      --green: #15803D;
+      --green-soft: rgba(21, 128, 61, 0.10);
+      --green-border: rgba(21, 128, 61, 0.28);
+
+      --amber: #B45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --amber-border: rgba(180, 83, 9, 0.30);
+
+      --coral: #B91C1C;
+      --coral-soft: rgba(185, 28, 28, 0.09);
+      --coral-border: rgba(185, 28, 28, 0.28);
+
+      --shadow: 0 8px 26px rgba(22, 26, 36, 0.07);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .shell { display: flex; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 8px 16px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-hi), #8C6120);
+      color: #0B0E14;
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(212, 163, 89, 0.28);
+    }
+
+    .brand-title { font-size: 0.98rem; font-weight: 800; letter-spacing: 0.1em; line-height: 1.1; }
+    .brand-sub { font-size: 0.69rem; color: var(--muted); margin-top: 2px; font-weight: 500; }
+
+    .nav-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 10px 12px 4px;
+      opacity: 0.85;
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover { background: var(--surface); color: var(--text); }
+    .nav-item.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+    .nav-item i, .nav-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .sidebar-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .theme-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main */
+    .main {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      padding: 26px 32px 116px;
+      max-width: calc(1200px + var(--sidebar-w));
+      width: 100%;
+    }
+
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Header & Drawer */
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(11px + env(safe-area-inset-top, 0px)) 15px 11px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 38;
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(7px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+    }
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+      width: 100%;
+    }
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.62rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bnav-btn i, .bnav-btn svg { width: 17px; height: 17px; }
+    .bnav-btn.active { color: var(--gold); background: var(--gold-soft); }
+
+    /* Mobile More Sheet */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      align-items: flex-end;
+    }
+    .mobile-drawer.open { display: flex; }
+    .drawer-sheet {
+      width: 100%;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Typography & Header */
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .page-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 600;
+      line-height: 1.06;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .page-sub {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin: 5px 0 0;
+    }
+
+    /* Philosophical Accordion Component */
+    details.philo-box {
+      background: linear-gradient(135deg, var(--surface) 0%, rgba(212, 163, 89, 0.04) 100%);
+      border: 1px solid var(--gold-border);
+      border-left: 3px solid var(--gold);
+      border-radius: 13px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    details.philo-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      user-select: none;
+    }
+    details.philo-box summary::-webkit-details-marker { display: none; }
+    details.philo-box summary .philo-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      transition: transform 0.2s ease;
+    }
+    details.philo-box[open] summary .philo-arrow { transform: rotate(90deg); }
+    .philo-body {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.83rem;
+      color: var(--text-2);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 12px;
+    }
+    .philo-body strong { color: var(--text); }
+    .philo-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card.gold-accent {
+      background: linear-gradient(145deg, var(--surface), rgba(212, 163, 89, 0.06));
+      border-color: var(--gold-border);
+    }
+    .card.unam-accent {
+      background: linear-gradient(145deg, var(--surface), rgba(59, 130, 246, 0.06));
+      border-color: var(--unam-border);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-sub { font-size: 0.81rem; color: var(--muted); margin: -6px 0 12px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    /* Quote Card */
+    .quote-card {
+      padding: 24px 26px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--gold-border);
+    }
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 1.82rem;
+      line-height: 1.24;
+      margin: 10px 0 10px;
+      color: var(--text);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .quote-ref { font-size: 0.82rem; color: var(--gold); font-weight: 700; }
+    .quote-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 6px 0 12px;
+      padding-left: 10px;
+      border-left: 2px solid var(--border);
+    }
+
+    /* Buttons & Pills */
+    button.btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    button.btn:hover:not(:disabled) { background: var(--surface-3); }
+    button.btn:active:not(:disabled) { transform: scale(0.97); }
+    button.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.btn.sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 8px; }
+    button.btn.gold { background: var(--gold); color: #0A0D12; border-color: var(--gold); font-weight: 700; }
+    button.btn.unam { background: var(--unam); color: #FFFFFF; border-color: var(--unam); font-weight: 700; }
+    button.btn.green { background: var(--green); color: #052212; border-color: var(--green); font-weight: 700; }
+    button.btn.coral { background: var(--coral-soft); color: var(--coral); border-color: var(--coral-border); font-weight: 700; }
+    button.btn.ghost { background: transparent; color: var(--muted); border-color: transparent; }
+    button.btn.ghost:hover { color: var(--text); background: var(--surface-2); }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+    .pill.gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .pill.unam { background: var(--unam-soft); color: var(--unam-hi); border: 1px solid var(--unam-border); }
+    .pill.green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .pill.coral { background: var(--coral-soft); color: var(--coral); border: 1px solid var(--coral-border); }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .filter-chip:hover { color: var(--text); }
+    .filter-chip.active { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+    .filter-chip.unam-active.active { background: var(--unam-soft); color: var(--unam-hi); border-color: var(--unam-border); }
+
+    /* Inputs */
+    input[type="text"], input[type="password"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    textarea { min-height: 76px; resize: vertical; }
+    label.lbl { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; letter-spacing: 0.02em; }
+
+    /* KPIs & Progress */
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.73rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-family: var(--font-mono); font-size: 1.52rem; font-weight: 700; margin-top: 3px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
+
+    .front-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 15px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+    .front-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bar-track { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-hi));
+      transition: width 0.35s ease;
+    }
+    .bar-fill.unam { background: linear-gradient(90deg, var(--unam), var(--unam-hi)); }
+    .bar-fill.green { background: linear-gradient(90deg, #16A34A, var(--green)); }
+
+    /* Check Items */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      transition: all 0.16s ease;
+    }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-row.done { background: var(--green-soft); border-color: var(--green-border); }
+    .check-tap { display: flex; align-items: flex-start; gap: 11px; flex: 1; min-width: 0; cursor: pointer; }
+    .chk-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      border: 2px solid var(--muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #052212;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .check-row.done .chk-box { background: var(--green); border-color: var(--green); }
+    .chk-body { flex: 1; min-width: 0; }
+    .chk-title { font-size: 0.88rem; font-weight: 600; }
+    .check-row.done .chk-title { text-decoration: line-through; opacity: 0.76; }
+    .chk-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    details.micro-why { margin-top: 7px; font-size: 0.78rem; }
+    details.micro-why summary {
+      cursor: pointer;
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    details.micro-why p {
+      margin: 5px 0 0;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-left: 2px solid var(--gold);
+      border-radius: 6px;
+      color: var(--text-2);
+    }
+
+    /* AI Response Output Box */
+    .ai-output {
+      margin-top: 12px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--gold-border);
+      font-size: 0.86rem;
+      color: var(--text-2);
+      line-height: 1.6;
+    }
+    .ai-output h4 { margin: 0 0 6px; color: var(--gold); font-size: 0.86rem; }
+    .ai-output p { margin: 0 0 8px; }
+    .ai-output p:last-child { margin-bottom: 0; }
+    .ai-output ul, .ai-output ol { margin: 4px 0 8px; padding-left: 20px; }
+    .ai-output li { margin-bottom: 4px; }
+    .ai-output strong { color: var(--text); }
+
+    .ai-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .ai-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 1.2s infinite ease-in-out;
+    }
+    .ai-dot:nth-child(2) { animation-delay: 0.2s; }
+    .ai-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Mentor IA Chat */
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 300px);
+      min-height: 400px;
+      max-height: 640px;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .chat-msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.56;
+    }
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      border-bottom-right-radius: 4px;
+    }
+    .chat-msg.ai {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-msg.ai strong { color: var(--text); }
+    .chat-msg.ai ul, .chat-msg.ai ol { margin: 4px 0 8px; padding-left: 18px; }
+    .chat-msg .msg-meta {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .chat-form { display: flex; gap: 8px; align-items: flex-end; }
+    .chat-form textarea { min-height: 46px; max-height: 120px; padding: 10px 12px; }
+
+    /* Philosophy Cards */
+    .enc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .enc-block {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--text-2);
+    }
+    .enc-block .lbl-mini {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Timer Ring */
+    .timer-shell { display: flex; flex-direction: column; align-items: center; padding: 8px 0; }
+    .ring-box { position: relative; width: 196px; height: 196px; margin: 8px 0 12px; }
+    .ring-box svg { width: 196px; height: 196px; transform: rotate(-90deg); }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .timer-digits { font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700; line-height: 1; }
+    .timer-mode-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+    /* Table Retrospective */
+    .table-wrap { overflow-x: auto; }
+    table.retro { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    table.retro th {
+      text-align: left; font-size: 0.69rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.retro td { padding: 9px 8px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+    .traffic-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .traffic-btn.rojo { background: var(--coral-soft); color: var(--coral); border-color: var(--coral-border); }
+    .traffic-btn.amarillo { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .traffic-btn.verde { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+
+    /* Energy selector */
+    .energy-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .energy-btn {
+      width: 31px; height: 31px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--muted); font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .energy-btn.active { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+
+    /* Floating Rescue Button */
+    .rescue-fab {
+      position: fixed; right: 22px; bottom: 24px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 17px; border-radius: 999px;
+      background: var(--surface); color: var(--coral);
+      border: 1.5px solid var(--coral-border);
+      font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(239, 68, 68, 0.22);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .rescue-fab:hover { background: var(--coral); color: #FFFFFF; transform: translateY(-2px); }
+
+    /* Breathing Circle */
+    .breath-wrap { display: flex; flex-direction: column; align-items: center; padding: 12px 0 6px; }
+    .breath-circle {
+      width: 132px; height: 132px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 163, 89, 0.34), rgba(59, 130, 246, 0.12));
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600;
+      color: var(--text);
+      transition: transform 1.2s ease-in-out;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(5, 8, 14, 0.78);
+      backdrop-filter: blur(5px); display: none; align-items: center;
+      justify-content: center; z-index: 80; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 86px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--gold-border);
+      padding: 10px 16px; border-radius: 999px;
+      font-size: 0.81rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease;
+      z-index: 95; box-shadow: var(--shadow); max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .mono { font-family: var(--font-mono); }
+    .divider { height: 1px; background: var(--border); margin: 14px 0; }
+    .streak-dots { display: flex; gap: 4px; align-items: center; flex-shrink: 0; margin-top: 3px; }
+    .s-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-3); border: 1px solid var(--border); }
+    .s-dot.on { background: var(--green); border-color: var(--green); }
+
+    /* Print Poster */
+    .print-poster { display: none; }
+    @media print {
+      body { background: #FFFFFF !important; color: #111827 !important; }
+      .sidebar, .mobile-topbar, .bottom-nav, .mobile-drawer, .main, .rescue-fab, .modal-backdrop, .toast { display: none !important; }
+      .print-poster { display: block !important; padding: 18px; font-family: var(--font-sans); color: #111827; }
+      .print-box { border: 1.5px solid #1F2937; border-radius: 10px; padding: 14px; margin-bottom: 14px; break-inside: avoid; }
+    }
+
+    @media (max-width: 980px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .philo-body { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .sidebar { display: none; }
+      .mobile-topbar { display: flex; }
+      .bottom-nav { display: block; }
+      .main { margin-left: 0; padding: 18px 14px 132px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.95rem; }
+      .quote-text { font-size: 1.44rem; }
+      .chat-wrap { height: 62vh; min-height: 360px; }
+      .rescue-fab {
+        right: 14px;
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        padding: 10px 14px;
+        font-size: 0.76rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- MOBILE TOPBAR -->
+  <header class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:9px;">
+      <div class="brand-mark" style="width:32px;height:32px;font-size:1.3rem;">F</div>
+      <div>
+        <div class="brand-title" style="font-size:0.88rem;">FORJA</div>
+        <div class="brand-sub" style="font-size:0.64rem;">Sistema Jahaziel · IA</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button class="btn sm" id="mobileThemeBtn" aria-label="Cambiar tema">☀️</button>
+      <button class="btn sm" id="mobileMenuBtn" aria-label="Más secciones">Menú</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <div class="brand-title">FORJA</div>
+          <div class="brand-sub">Sistema Jahaziel · v3</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sideNav">
+        <div class="nav-group-label">Dirección</div>
+        <button class="nav-item active" data-view="inicio"><i data-lucide="compass"></i><span>Inicio</span></button>
+        <button class="nav-item" data-view="filosofia"><i data-lucide="landmark"></i><span>Filosofía y Arquitectura</span></button>
+        <button class="nav-item" data-view="mentor"><i data-lucide="sparkles"></i><span>Mentor IA · Forja</span></button>
+
+        <div class="nav-group-label">Ejecución</div>
+        <button class="nav-item" data-view="arranque"><i data-lucide="check-square"></i><span>Plan de Arranque</span></button>
+        <button class="nav-item" data-view="unam"><i data-lucide="book-open"></i><span>Sistema UNAM · Á3</span></button>
+        <button class="nav-item" data-view="dios"><i data-lucide="flame"></i><span>Ancla con Dios</span></button>
+
+        <div class="nav-group-label">Protección y Cuerpo</div>
+        <button class="nav-item" data-view="dopamenu"><i data-lucide="shield-check"></i><span>Dopamenu y Reglas</span></button>
+        <button class="nav-item" data-view="energia"><i data-lucide="activity"></i><span>Energía y 5 Cosas</span></button>
+        <button class="nav-item" data-view="perfil"><i data-lucide="settings"></i><span>Perfil y Respaldo</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="theme-pill" id="desktopThemeBtn">
+          <span id="themeLabel">Obsidiana Nocturna</span>
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- ==================== 1. INICIO ==================== -->
+      <section id="view-inicio" class="view active">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow" id="todayDateEyebrow"></div>
+            <h1 class="page-title" id="greetingTitle">Buenos días, Jahaziel</h1>
+            <p class="page-sub">Primero Dios, luego la pantalla. Arquitectura sobria para fe, vocación y dominio propio.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn sm" data-go="mentor"><i data-lucide="sparkles" style="width:14px;height:14px;color:var(--gold);"></i>Abrir Mentor IA</button>
+            <button class="btn sm unam" data-go="unam" id="countdownBtn">Sistema UNAM · Á3</button>
+          </div>
+        </div>
+
+        <details class="philo-box">
+          <summary><span>¿Por qué existe este tablero de Inicio y para qué sirve?</span><span class="philo-arrow">▸</span></summary>
+          <div class="philo-body">
+            <div><span class="philo-label">Por qué se creó</span>Evita empezar el día reaccionando a notificaciones, redes o culpa acumulada. En una sola vista ves únicamente lo que gobierna tu etapa.</div>
+            <div><span class="philo-label">Para qué sirve</span>Concentra tu atención en 3 frentes activos, tu racha con Dios, tus horas UNAM reales, tu Puente de Hemingway y una reflexión filosófica asistida por IA.</div>
+          </div>
+        </details>
+
+        <!-- Frase Ancla con Nota Filosófica -->
+        <div class="card quote-card">
+          <div class="card-head" style="margin-bottom:4px;">
+            <div class="filter-row" id="quoteCatFilters">
+              <button class="filter-chip active" data-qcat="Todas">Todas</button>
+              <button class="filter-chip" data-qcat="Fe">Fe</button>
+              <button class="filter-chip" data-qcat="Clásica">Clásica</button>
+              <button class="filter-chip" data-qcat="Principio FORJA">Principio FORJA</button>
+            </div>
+            <span class="pill gold" id="quoteCategoryBadge">Fe</span>
+          </div>
+          <blockquote class="quote-text" id="quoteText"></blockquote>
+          <div class="quote-ref" id="quoteRef"></div>
+          <div class="quote-note" id="quoteNote"></div>
+          <div class="btn-row">
+            <button class="btn sm" id="nextQuoteBtn">Siguiente frase</button>
+            <button class="btn sm ghost" id="copyQuoteBtn">Copiar</button>
+            <button class="btn sm gold" id="homeAiReflectBtn">✨ Generar reflexión filosófica del día</button>
+          </div>
+          <div id="homeAiReflectBox"></div>
+        </div>
+
+        <!-- 3 Únicos Frentes Activos -->
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="front-card">
+            <div class="front-num" style="background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-border);">1</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Dios</div>
+              <div style="font-size:0.77rem;color:var(--muted);">Ancla, silencio y carácter antes de cualquier pantalla.</div>
+            </div>
+          </div>
+          <div class="front-card">
+            <div class="front-num" style="background:var(--unam-soft);color:var(--unam-hi);border:1px solid var(--unam-border);">2</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Examen UNAM · Área 3</div>
+              <div style="font-size:0.77rem;color:var(--muted);"><span id="frontUnamGoal">10</span> h/semana exactas (5 bloques de 2 h) + repaso activo.</div>
+            </div>
+          </div>
+          <div class="front-card">
+            <div class="front-num" style="background:var(--green-soft);color:var(--green);border:1px solid var(--green-border);">3</div>
+            <div>
+              <div style="font-weight:700;font-size:0.9rem;">Salud Física Sostenible</div>
+              <div style="font-size:0.77rem;color:var(--muted);">Transición a 75–90 min enfocados, luz solar y 8–9 h de sueño.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="kpi">
+            <div class="kpi-label">Plan de Arranque</div>
+            <div class="kpi-val" style="color:var(--gold);" id="kpiSetup">0/12</div>
+            <div class="kpi-sub">cimientos completados</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Horas UNAM semana</div>
+            <div class="kpi-val" style="color:var(--unam-hi);" id="kpiWeekHrs">0.0</div>
+            <div class="kpi-sub" id="kpiWeekGoalSub">de 10.0 h objetivo</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Racha «Primero Dios»</div>
+            <div class="kpi-val" style="color:var(--green);" id="kpiGodStreak">0</div>
+            <div class="kpi-sub">días consecutivos</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Victorias anti-impulso</div>
+            <div class="kpi-val" style="color:var(--coral);" id="kpiVictories">0</div>
+            <div class="kpi-sub">impulsos superados</div>
+          </div>
+        </div>
+
+        <!-- Puente de Hemingway + Check Diario -->
+        <div class="grid-2">
+          <div class="card unam-accent">
+            <div class="card-head">
+              <h2 class="card-title"><i data-lucide="git-commit-horizontal" style="width:18px;height:18px;color:var(--unam-hi);"></i> Último Puente de Hemingway</h2>
+              <span class="pill unam">Continuidad</span>
+            </div>
+            <p class="card-sub">Deja escrito exactamente dónde arrancas tu próximo bloque para nunca empezar en frío.</p>
+            <textarea id="homeHemingwayInput" placeholder="Ej: Cerré tema de Reforma. Mañana arranco en la pregunta 12 del banco de Historia de México…"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <span style="font-size:0.74rem;color:var(--muted);" id="hemingwaySavedLbl">Autoguardado local</span>
+              <button class="btn sm unam" data-go="unam">Ir a Sistema UNAM</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><i data-lucide="check-circle-2" style="width:18px;height:18px;color:var(--green);"></i> Estado rápido de hoy</h2>
+              <span class="pill green" id="dailyCheckCount">0/6</span>
+            </div>
+            <div id="dailyChecksContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. FILOSOFÍA Y ARQUITECTURA ==================== -->
+      <section id="view-filosofia" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Fundamento Editorial</div>
+            <h1 class="page-title">Filosofía y Arquitectura</h1>
+            <p class="page-sub">Por qué se diseñó cada pieza de FORJA y cómo armoniza fe, vocación intelectual y mayordomía física.</p>
+          </div>
+        </div>
+
+        <!-- Manifiesto Central -->
+        <div class="card gold-accent">
+          <div class="page-eyebrow" style="margin-bottom:6px;">Manifiesto Central · Sistema Jahaziel</div>
+          <h2 style="font-family:var(--font-serif);font-size:1.75rem;margin:0 0 10px;line-height:1.2;">No perseguimos motivación emocional; construimos una arquitectura fiel.</h2>
+          <p style="font-size:0.89rem;color:var(--text-2);margin:0 0 10px;">
+            La motivación es un clima pasajero: brilla cuando descansaste bien y desaparece cuando llega el cansancio, el aburrimiento o la tentación. <strong>FORJA</strong> nació para reemplazar la improvisación por un diseño sobrio que reduzca la fricción hacia lo bueno y eleve la fricción hacia lo que te dispersa.
+          </p>
+          <p style="font-size:0.89rem;color:var(--text-2);margin:0;">
+            Cada herramienta de esta aplicación responde a un principio claro: <strong>primero Dios</strong> como raíz de identidad y dominio propio; <strong>segundo, tu preparación UNAM · Área 3</strong> con método medible y sin maratones agotadores; y <strong>tercero, la mayordomía física sostenible</strong> para que tu cuerpo sirva a tu mente y no la drene.
+          </p>
+        </div>
+
+        <!-- Mapa de los 3 Únicos Frentes Activos -->
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:10px;"><i data-lucide="layers" style="width:18px;height:18px;color:var(--gold);"></i> Mapa de los 3 Únicos Frentes Activos</h2>
+          <p style="font-size:0.83rem;color:var(--muted);margin:-4px 0 14px;">La dispersión y la culpa crónica nacen de intentar sobresalir en diez frentes a la vez. Limitar la temporada a tres frentes protege la profundidad y la paz.</p>
+          <div class="grid-3">
+            <div style="background:var(--surface-2);border:1px solid var(--gold-border);border-radius:12px;padding:14px;">
+              <div class="mono" style="font-size:0.7rem;color:var(--gold);margin-bottom:4px;">FRENTE 01 · RAÍZ</div>
+              <div style="font-weight:700;font-size:0.96rem;margin-bottom:4px;">Dios y Carácter</div>
+              <div style="font-size:0.8rem;color:var(--text-2);">Si el corazón está desordenado, la agenda solo es una jaula bonita. La cita antes de pantallas y la rendición de cuentas en luz mantienen la dirección.</div>
+            </div>
+            <div style="background:var(--surface-2);border:1px solid var(--unam-border);border-radius:12px;padding:14px;">
+              <div class="mono" style="font-size:0.7rem;color:var(--unam-hi);margin-bottom:4px;">FRENTE 02 · VOCACIÓN</div>
+              <div style="font-weight:700;font-size:0.96rem;margin-bottom:4px;">Examen UNAM · Área 3</div>
+              <div style="font-size:0.8rem;color:var(--text-2);">10 horas semanales exactas en 5 bloques de 2 h vencen a los atracones de estudio. El semáforo rojo/amarillo/verde dirige la energía donde más puntos hay.</div>
+            </div>
+            <div style="background:var(--surface-2);border:1px solid var(--green-border);border-radius:12px;padding:14px;">
+              <div class="mono" style="font-size:0.7rem;color:var(--green);margin-bottom:4px;">FRENTE 03 · SOPORTE</div>
+              <div style="font-weight:700;font-size:0.96rem;margin-bottom:4px;">Salud Física Sostenible</div>
+              <div style="font-size:0.8rem;color:var(--text-2);">Reducir de 3 h de gym a 75–90 min enfocados, sumar luz solar y dormir 8–9 h devuelve claridad cognitiva sin perder disciplina física.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enciclopedia de Pilares Filtrable -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><i data-lucide="book-marked" style="width:18px;height:18px;color:var(--gold);"></i> Enciclopedia de Pilares (14 Herramientas)</h2>
+            <div class="filter-row" id="encFilters">
+              <button class="filter-chip active" data-ecat="Todas">Todas</button>
+              <button class="filter-chip" data-ecat="Entorno">Entorno</button>
+              <button class="filter-chip" data-ecat="Fe y Dirección">Fe y Dirección</button>
+              <button class="filter-chip" data-ecat="Aprendizaje UNAM">Aprendizaje UNAM</button>
+              <button class="filter-chip" data-ecat="Dopamina y Energía">Dopamina y Energía</button>
+              <button class="filter-chip" data-ecat="IA y Criterio">IA y Criterio</button>
+            </div>
+          </div>
+          <div class="grid-2" id="encyclopediaGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. MENTOR IA · FORJA ==================== -->
+      <section id="view-mentor" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Espejo Socrático y Arquitecto</div>
+            <h1 class="page-title">Mentor IA · Forja</h1>
+            <p class="page-sub">Conversación en vivo con contexto real de tu sistema guardado en este dispositivo.</p>
+          </div>
+          <button class="btn sm ghost" id="clearChatBtn">Limpiar historial</button>
+        </div>
+
+        <details class="philo-box">
+          <summary><span>¿Por qué existe el Mentor IA y cuál es su límite?</span><span class="philo-arrow">▸</span></summary>
+          <div class="philo-body">
+            <div><span class="philo-label">Para qué sirve</span>Te ayuda a pensar en frío, estructurar bloques de 2 h, auditar tu energía, redactar reportes sobrios y desmontar excusas de procrastinación usando tus métricas reales.</div>
+            <div><span class="philo-label">Límite indispensable</span>No sustituye la oración personal, tu conciencia moral ni el acompañamiento humano real (mentor o amigo de fe). Es un instrumento de claridad, nunca una autoridad espiritual.</div>
+          </div>
+        </details>
+
+        <div class="card">
+          <div class="filter-row" style="margin-bottom:10px;" id="mentorChips">
+            <button class="filter-chip" data-prompt="Ayúdame a estructurar mi bloque de 2 h de estudio UNAM para hoy usando mis temas en rojo y amarillo.">Estructurar bloque 2 h</button>
+            <button class="filter-chip" data-prompt="Analiza mi semana de disciplina, horas UNAM, sueño y duración de gym según mis datos actuales. Dame 3 ajustes concretos.">Analizar mi semana</button>
+            <button class="filter-chip" data-prompt="Dame una perspectiva filosófica y sobria para hoy que cruce dominio propio clásico, sabiduría cristiana y acción concreta.">Perspectiva filosófica</button>
+            <button class="filter-chip" data-prompt="Estoy notando una excusa de procrastinación hoy. Hazme 3 preguntas socráticas firmes y dame el paso físico más pequeño para arrancar.">Romper excusa</button>
+            <button class="filter-chip" data-prompt="Prepara un reporte semanal breve, honesto y sin rodeos para compartir con mi mentor o persona de confianza.">Reporte para mentor</button>
+          </div>
+
+          <div class="chat-wrap">
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="chat-form" id="chatForm">
+              <textarea id="chatInput" placeholder="Escribe tu pregunta, excusa a examinar o plan para hoy…" required></textarea>
+              <button type="submit" class="btn gold" id="chatSendBtn" style="height:46px;padding:0 18px;">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. PLAN DE ARRANQUE ==================== -->
+      <section id="view-arranque" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Cimientos Operativos</div>
+            <h1 class="page-title">Plan de Arranque</h1>
+            <p class="page-sub">Las 4 categorías y los 12 pasos exactos con explicación cognitiva, conductual y espiritual.</p>
+          </div>
+          <button class="btn sm" id="focusTop3Btn">Modo Enfoque: Próximos 3</button>
+        </div>
+
+        <details class="philo-box">
+          <summary><span>¿Por qué existe el Plan de Arranque y para qué sirve?</span><span class="philo-arrow">▸</span></summary>
+          <div class="philo-body">
+            <div><span class="philo-label">Por qué se creó</span>Sin cimientos físicos y sociales (reloj, filtros DNS, cuarto despejado, mentor), dependerías únicamente de fuerza de voluntad diaria, que es finita.</div>
+            <div><span class="philo-label">Para qué sirve</span>Te guía en orden para blindar tu entorno, anclar tu dirección con Dios, ordenar tus materiales UNAM y preparar tus defensas anti-impulsos.</div>
+          </div>
+        </details>
+
+        <div class="card">
+          <div class="card-head">
+            <span style="font-weight:700;font-size:0.9rem;">Progreso global de arranque</span>
+            <span class="mono" style="color:var(--gold);font-weight:700;" id="setupGlobalText">0 / 12 (0%)</span>
+          </div>
+          <div class="bar-track" style="height:10px;"><div class="bar-fill" id="setupGlobalBar" style="width:0%;"></div></div>
+        </div>
+
+        <div id="setupCategoriesList"></div>
+      </section>
+
+      <!-- ==================== 5. SISTEMA UNAM · ÁREA 3 ==================== -->
+      <section id="view-unam" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Frente 2 · Ciencias Sociales</div>
+            <h1 class="page-title">Sistema UNAM · Área 3</h1>
+            <p class="page-sub">10 h semanales exactas (5 bloques de 2 h), Puente de Hemingway, Tabla Retrospectiva, PARA y Problemas Favoritos.</p>
+          </div>
+          <span class="pill unam mono" id="unamHeaderProgress">0.0 / 10.0 h</span>
+        </div>
+
+        <details class="philo-box">
+          <summary><span>¿Por qué existe el Sistema UNAM · Área 3 y para qué sirve?</span><span class="philo-arrow">▸</span></summary>
+          <div class="philo-body">
+            <div><span class="philo-label">Por qué se creó</span>Releer apuntes pasivamente genera ilusión de dominio. La Tabla Retrospectiva y los bloques fijos de 2 h te obligan a enfrentar tus puntos débiles con práctica activa.</div>
+            <div><span class="philo-label">Para qué sirve</span>Organiza tus 10 h semanales, registra tu avance real en semáforo (rojo/amarillo/verde), asegura continuidad con el Puente de Hemingway y conecta con la IA para diseñar bloques precisos.</div>
+          </div>
+        </details>
+
+        <div class="grid-2">
+          <!-- Temporizador de estudio -->
+          <div class="card unam-accent">
+            <div class="card-head">
+              <h2 class="card-title"><i data-lucide="timer" style="width:18px;height:18px;color:var(--unam-hi);"></i> Temporizador de Bloque</h2>
+              <div class="filter-row" id="timerModes">
+                <button class="filter-chip unam-active active" data-tmin="90" data-tname="Bloque 90 min">90m</button>
+                <button class="filter-chip unam-active" data-tmin="120" data-tname="Bloque 2 h">120m</button>
+                <button class="filter-chip unam-active" data-tmin="25" data-tname="Pomodoro">25m</button>
+              </div>
+            </div>
+            <div class="timer-shell">
+              <div class="ring-box">
+                <svg viewBox="0 0 210 210">
+                  <circle cx="105" cy="105" r="92" fill="none" stroke="var(--surface-3)" stroke-width="10"></circle>
+                  <circle id="timerRingArc" cx="105" cy="105" r="92" fill="none" stroke="var(--unam-hi)" stroke-width="10" stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div class="timer-digits" id="timerDigits">90:00</div>
+                  <div class="timer-mode-lbl" id="timerStatusLbl">Listo para empezar</div>
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn unam" id="timerToggleBtn">Iniciar</button>
+                <button class="btn" id="timerResetBtn">Reiniciar</button>
+                <button class="btn green" id="timerSaveBtn">Guardar horas</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloques semanales + IA -->
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><i data-lucide="calendar-days" style="width:18px;height:18px;color:var(--unam-hi);"></i> 5 Bloques de 2 h (10 h/sem)</h2>
+              <button class="btn sm ghost" id="resetWeekBlocksBtn">Reiniciar</button>
+            </div>
+            <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill unam" id="unamWeekBar" style="width:0%;"></div></div>
+            <div id="weekBlocksList"></div>
+            <div class="btn-row" style="margin-top:10px;">
+              <button class="btn sm gold" id="aiDesignBlockBtn">✨ Diseñar bloque de 2 h con IA</button>
+              <button class="btn sm unam" id="aiDiagnoseRetroBtn">✨ Diagnosticar tabla</button>
+            </div>
+            <div id="unamAiBox"></div>
+          </div>
+        </div>
+
+        <!-- Tabla Retrospectiva -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title"><i data-lucide="grid" style="width:18px;height:18px;color:var(--unam-hi);"></i> Tabla de Repaso Retrospectiva · Área 3</h2>
+              <div style="font-size:0.74rem;color:var(--muted);">Toca el semáforo para ciclar: Rojo → Amarillo → Verde.</div>
+            </div>
+            <button class="btn sm unam" id="openAddTopicBtn">+ Añadir tema</button>
+          </div>
+          <div class="filter-row" style="margin-bottom:10px;">
+            <select id="retroSubjectFilter" style="width:auto;min-width:170px;"><option value="Todas">Todas las materias</option></select>
+            <button class="filter-chip unam-active active" data-rcolor="todos">Todos</button>
+            <button class="filter-chip" data-rcolor="rojo">🔴 Rojos</button>
+            <button class="filter-chip" data-rcolor="amarillo">🟡 Amarillos</button>
+            <button class="filter-chip" data-rcolor="verde">🟢 Verdes</button>
+          </div>
+          <div class="table-wrap">
+            <table class="retro">
+              <thead><tr><th>Materia / Tema</th><th>Dominio</th><th>Repasos</th><th>Último</th><th>Acciones</th></tr></thead>
+              <tbody id="retroTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PARA + Problemas Favoritos -->
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:10px;"><i data-lucide="folder-kanban" style="width:18px;height:18px;color:var(--gold);"></i> Organizador PARA (Drive / Notion)</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;">
+                <div class="mono" style="font-size:0.68rem;color:var(--gold);">01 · PROYECTOS</div>
+                <div style="font-size:0.78rem;color:var(--text-2);margin-top:3px;">Examen UNAM Área 3, Semana 10 h, Simulacro mensual.</div>
+              </div>
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;">
+                <div class="mono" style="font-size:0.68rem;color:var(--unam-hi);">02 · ÁREAS</div>
+                <div style="font-size:0.78rem;color:var(--text-2);margin-top:3px;">Fe y carácter, Gym sostenible, Orden del cuarto.</div>
+              </div>
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;">
+                <div class="mono" style="font-size:0.68rem;color:var(--green);">03 · RECURSOS</div>
+                <div style="font-size:0.78rem;color:var(--text-2);margin-top:3px;">Guías oficiales, bancos de reactivos, resúmenes.</div>
+              </div>
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;">
+                <div class="mono" style="font-size:0.68rem;color:var(--muted);">04 · ARCHIVOS</div>
+                <div style="font-size:0.78rem;color:var(--text-2);margin-top:3px;">Simulacros cerrados y guías anteriores.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><i data-lucide="help-circle" style="width:18px;height:18px;color:var(--gold);"></i> Mis 5–12 Problemas Favoritos</h2>
+              <button class="btn sm gold" id="openAddProblemBtn">+ Añadir</button>
+            </div>
+            <div id="problemsList" style="display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. ANCLA CON DIOS ==================== -->
+      <section id="view-dios" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Frente 1 · Raíz de Carácter</div>
+            <h1 class="page-title">Ancla con Dios</h1>
+            <p class="page-sub">Cita fija de 15–20 min antes de pantallas, registro diario y rendición de cuentas en luz.</p>
+          </div>
+          <span class="pill gold mono" id="godStreakPill">Racha: 0 días</span>
+        </div>
+
+        <details class="philo-box">
+          <summary><span>¿Por qué existe Ancla con Dios y para qué sirve?</span><span class="philo-arrow">▸</span></summary>
+          <div class="philo-body">
+            <div><span class="philo-label">Por qué se creó</span>Cuando el celular es lo primero que miras al despertar, tu día nace secuestrado por estímulos externos. Poner a Dios primero reordena tu identidad y tu paz.</div>
+            <div><span class="philo-label">Para qué sirve</span>Mantiene una cita breve pero constante (gratitud, lectura, sinceridad y encomienda) y prepara tu reporte semanal para romper el secreto con una persona de confianza.</div>
+          </div>
+        </details>
+
+        <div class="grid-2">
+          <div class="card gold-accent">
+            <div class="card-head">
+              <h2 class="card-title"><i data-lucide="sunrise" style="width:18px;height:18px;color:var(--gold);"></i> Temporizador 16 min (antes de pantallas)</h2>
+              <span class="pill gold mono" id="godTimerDisp">16:00</span>
+            </div>
+            <div id="godStepsList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;"></div>
+            <div class="btn-row">
+              <button class="btn gold sm" id="godTimerStartBtn">Iniciar cita</button>
+              <button class="btn sm" id="godTimerResetBtn">Reiniciar</button>
+              <button class="btn green sm" id="godMarkTodayBtn">Marcar hecha hoy</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:10px;"><i data-lucide="feather" style="width:18px;height:18px;color:var(--gold);"></i> Registro diario (4 líneas breves)</h2>
+            <form id="godJournalForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+              <input type="text" id="gjGratitud" placeholder="1. Gratitud breve de hoy" required />
+              <input type="text" id="gjPassage" placeholder="2. Lectura / pasaje bíblico" required />
+              <input type="text" id="gjSinceridad" placeholder="3. Sinceridad (qué lucha o distracción entrego)" required />
+              <input type="text" id="gjLine" placeholder="4. Encomienda / paso de obediencia para hoy" required />
+              <button type="submit" class="btn gold sm">Guardar cita de hoy</button>
+            </form>
+            <div id="godJournalList" style="max-height:170px;overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <div class="card gold-accent">
+          <div class="card-head">
+            <h2 class="card-title"><i data-lucide="users" style="width:18px;height:18px;color:var(--gold);"></i> Rendición de cuentas semanal (Romper el secreto)</h2>
+            <button class="btn sm gold" id="aiAccountabilityBtn">✨ Estructurar con IA</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <div>
+              <label class="lbl">Persona de confianza (opcional)</label>
+              <input type="text" id="accMentor" placeholder="Ej: mentor / amigo de fe" />
+            </div>
+            <div>
+              <label class="lbl">Petición o nota honesta</label>
+              <input type="text" id="accPrayer" placeholder="Ej: firmeza en las noches y enfoque en Área 3" />
+            </div>
+          </div>
+          <div id="godAiBox"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. DOPAMENU Y REGLAS ==================== -->
+      <section id="view-dopamenu" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Sistema Anti-Impulsos</div>
+            <h1 class="page-title">Dopamenu y Reglas</h1>
+            <p class="page-sub">Alternativas conscientes y decisiones en frío para proteger tu dominio propio.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn sm" id="pickRandomDopaBtn">🎲 Elegir entrada</button>
+            <button class="btn sm gold" id="aiSuggestDopaBtn">✨ Sugerir entradas IA</button>
+          </div>
+        </div>
+
+        <details class="philo-box">
+          <summary><span>¿Por qué existen el Dopamenu y las Reglas Si-Entonces?</span><span class="philo-arrow">▸</span></summary>
+          <div class="philo-body">
+            <div><span class="philo-label">Por qué se crearon</span>El cerebro cansado busca dopamina barata porque no ve otra opción a mano. Y en medio del impulso, negociar casi siempre termina en caída.</div>
+            <div><span class="philo-label">Para qué sirven</span>El Dopamenu ofrece sustitutos sanos inmediatos; las reglas «Si…, entonces…» automatizan la respuesta física decidida en frío.</div>
+          </div>
+        </details>
+
+        <div id="dopaAiBox"></div>
+        <div id="randomDopaBanner" class="card gold-accent" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:0.7rem;color:var(--gold);font-weight:700;text-transform:uppercase;">Opción sana inmediata</div>
+              <div id="randomDopaText" style="font-family:var(--font-serif);font-size:1.5rem;"></div>
+            </div>
+            <button class="btn sm ghost" id="closeRandomDopaBtn">Listo</button>
+          </div>
+        </div>
+
+        <div class="grid-2" id="dopamenuGrid" style="margin-bottom:16px;"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><i data-lucide="zap" style="width:18px;height:18px;color:var(--coral);"></i> Reglas «Si…, entonces…»</h2>
+            <button class="btn sm gold" id="openAddRuleBtn">+ Añadir manual</button>
+          </div>
+          <div id="rulesList"></div>
+          <div class="divider"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="aiTriggerInput" placeholder="Describe un disparador real (ej: cuando me da sueño a las 4 pm frente a la laptop)…" style="flex:1;min-width:220px;" />
+            <button class="btn gold sm" id="aiGenRuleBtn">✨ Generar regla Si…, entonces… con IA</button>
+          </div>
+          <div id="ruleAiBox"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. ENERGÍA Y 5 COSAS ==================== -->
+      <section id="view-energia" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Frente 3 · Mayordomía Física</div>
+            <h1 class="page-title">Energía y 5 Cosas</h1>
+            <p class="page-sub">Transición sostenible de 3 h de gym a 75–90 min enfocados, sueño 8–9 h, luz solar y cuarto en orden.</p>
+          </div>
+          <button class="btn sm gold" id="aiAuditEnergyBtn">✨ Auditar energía y gym con IA</button>
+        </div>
+
+        <details class="philo-box">
+          <summary><span>¿Por qué existen el control de Energía y el Método de las 5 Cosas?</span><span class="philo-arrow">▸</span></summary>
+          <div class="philo-body">
+            <div><span class="philo-label">Por qué se crearon</span>Entrenar 3 h agota el sistema nervioso y roba claridad para Área 3; un cuarto desordenado dispara ruido visual y estrés silencioso.</div>
+            <div><span class="philo-label">Para qué sirven</span>Te permiten comprobar con datos si 75–90 min + 8–9 h de sueño te dejan mejor cabeza, y ordenar tu cuarto en 5 pasos sin abrumarte.</div>
+          </div>
+        </details>
+
+        <div id="energyAiBox"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:10px;"><i data-lucide="dumbbell" style="width:18px;height:18px;color:var(--green);"></i> Registrar sesión física</h2>
+            <form id="gymForm" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+              <div><label class="lbl">Fecha</label><input type="date" id="gymDate" required /></div>
+              <div><label class="lbl">Gym (min · meta 75–90)</label><input type="number" id="gymMins" min="0" max="300" placeholder="85" required /></div>
+              <div><label class="lbl">Sueño (h · meta 8–9)</label><input type="number" id="gymSleep" min="0" max="15" step="0.5" placeholder="8.5" required /></div>
+              <div><label class="lbl">Energía mental (1–10)</label><input type="number" id="gymEnergy" min="1" max="10" value="8" required /></div>
+              <div style="grid-column:span 2;display:flex;align-items:center;gap:8px;">
+                <input type="checkbox" id="gymSun" style="width:auto;" checked />
+                <label for="gymSun" style="font-size:0.82rem;">Tomé 10–15 min de luz solar matutina</label>
+              </div>
+              <button type="submit" class="btn green" style="grid-column:span 2;">Guardar registro</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><i data-lucide="bar-chart-2" style="width:18px;height:18px;color:var(--green);"></i> Tendencia: Gym (min) vs Energía (1–10)</h2>
+            </div>
+            <div id="gymChartBox"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title"><i data-lucide="sparkles" style="width:18px;height:18px;color:var(--gold);"></i> Método de las 5 Cosas</h2>
+              <div style="font-size:0.77rem;color:var(--muted);">1. Basura · 2. Trastes · 3. Ropa · 4. Con lugar · 5. Sin lugar.</div>
+            </div>
+            <button class="btn sm ghost" id="fiveResetBtn">Reiniciar</button>
+          </div>
+          <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill" id="fiveBar" style="width:0%;"></div></div>
+          <div id="fiveStepsList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. PERFIL Y RESPALDO ==================== -->
+      <section id="view-perfil" class="view">
+        <div class="page-head">
+          <div>
+            <div class="page-eyebrow">Configuración Local</div>
+            <h1 class="page-title">Perfil y Respaldo</h1>
+            <p class="page-sub">Almacenamiento en <span class="mono">forja_jahaziel_v3_</span> (con migración segura desde v2).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;"><i data-lucide="user" style="width:18px;height:18px;color:var(--gold);"></i> Datos de Jahaziel (sin datos inventados)</h2>
+            <form id="profileForm" style="display:flex;flex-direction:column;gap:10px;">
+              <div><label class="lbl">Nombre</label><input type="text" id="pfName" /></div>
+              <div><label class="lbl">Meta específica dentro de Área 3 (opcional)</label><input type="text" id="pfCareer" placeholder="Ej: escribir cuando la tengas definida" /></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div><label class="lbl">Meta semanal UNAM (h)</label><input type="number" id="pfWeekGoal" min="1" max="50" step="0.5" /></div>
+                <div><label class="lbl">Hora límite sin celular</label><input type="time" id="pfBedtime" /></div>
+              </div>
+              <div><label class="lbl">Rol o nombre de persona de confianza (opcional)</label><input type="text" id="pfMentor" placeholder="Ej: amigo de fe / mentor" /></div>
+              <button type="submit" class="btn gold">Guardar perfil</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:12px;"><i data-lucide="hard-drive" style="width:18px;height:18px;color:var(--unam-hi);"></i> Tema, Respaldo y Póster</h2>
+            <div class="btn-row" style="margin-bottom:12px;">
+              <button class="btn" id="pfDarkBtn">Obsidiana Nocturna</button>
+              <button class="btn" id="pfLightBtn">Papel Marfil</button>
+            </div>
+            <div class="divider"></div>
+            <div class="btn-row" style="margin-bottom:12px;">
+              <button class="btn unam" id="exportJsonBtn">Exportar JSON</button>
+              <button class="btn" id="importJsonBtn">Importar JSON</button>
+              <button class="btn gold" onclick="window.print()">Imprimir Póster</button>
+            </div>
+            <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+            <div class="divider"></div>
+            <button class="btn coral" id="openResetConfirmBtn">Reiniciar todos los datos</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card gold-accent" id="geminiConfigCard">
+            <div class="card-head" style="margin-bottom:8px;">
+              <h2 class="card-title"><i data-lucide="sparkles" style="width:18px;height:18px;color:var(--gold);"></i> Mentor IA · Gemini API (local)</h2>
+              <span class="pill" id="apiKeyStatusPill">Sin configurar</span>
+            </div>
+            <p class="card-sub">En GitHub Pages no hay servidor: tu clave se guarda solo en este dispositivo (<span class="mono">localStorage</span>) y no se incluye al exportar el JSON.</p>
+            <form id="geminiConfigForm" style="display:flex;flex-direction:column;gap:9px;">
+              <div>
+                <label class="lbl" for="pfApiKey">API Key de Gemini</label>
+                <div style="display:flex;gap:6px;">
+                  <input type="password" id="pfApiKey" autocomplete="off" spellcheck="false" placeholder="AIza..." />
+                  <button type="button" class="btn sm" id="toggleApiKeyBtn" aria-label="Mostrar u ocultar clave">Ver</button>
+                </div>
+              </div>
+              <div>
+                <label class="lbl" for="pfGeminiModel">Modelo</label>
+                <input type="text" id="pfGeminiModel" autocomplete="off" spellcheck="false" placeholder="gemini-3-flash-preview" />
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn gold sm">Guardar clave local</button>
+                <button type="button" class="btn sm coral" id="clearApiKeyBtn">Borrar clave</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card gold-accent" id="installAppCard">
+            <div class="card-head" style="margin-bottom:8px;">
+              <h2 class="card-title"><i data-lucide="download" style="width:18px;height:18px;color:var(--gold);"></i> Instalar FORJA en tu celular</h2>
+              <span class="pill" id="pwaStatusPill">Web</span>
+            </div>
+            <p class="card-sub" id="pwaStatusDesc">Úsala como app independiente y sin conexión tras la primera carga. El Mentor IA requiere internet.</p>
+            <div class="btn-row">
+              <button class="btn gold" id="installAppBtn">Instalar app</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-btn active" data-view="inicio"><i data-lucide="compass"></i><span>Inicio</span></button>
+      <button class="bnav-btn" data-view="filosofia"><i data-lucide="landmark"></i><span>Filosofía</span></button>
+      <button class="bnav-btn" data-view="mentor"><i data-lucide="sparkles"></i><span>Mentor IA</span></button>
+      <button class="bnav-btn" data-view="unam"><i data-lucide="book-open"></i><span>UNAM</span></button>
+      <button class="bnav-btn" data-view="dios"><i data-lucide="flame"></i><span>Dios</span></button>
+      <button class="bnav-btn" id="mobileMoreBtn"><i data-lucide="layout-grid"></i><span>Más</span></button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MORE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-sheet">
+      <div class="card-head">
+        <span style="font-weight:700;">Más módulos de FORJA</span>
+        <button class="btn sm ghost" id="closeDrawerBtn">Cerrar</button>
+      </div>
+      <div class="grid-2" style="gap:8px;">
+        <button class="btn" data-view="arranque" style="justify-content:flex-start;">Plan de Arranque</button>
+        <button class="btn" data-view="dopamenu" style="justify-content:flex-start;">Dopamenu y Reglas</button>
+        <button class="btn" data-view="energia" style="justify-content:flex-start;">Energía y 5 Cosas</button>
+        <button class="btn" data-view="perfil" style="justify-content:flex-start;">Perfil y Respaldo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING RESCUE BUTTON -->
+  <button class="rescue-fab" id="openRescueBtn" aria-label="Rescate Anti-Impulsos">
+    <i data-lucide="shield-alert" style="width:18px;height:18px;"></i>
+    <span>Rescate Anti-Impulsos</span>
+  </button>
+
+  <!-- PRINT POSTER -->
+  <section class="print-poster" id="printPoster"></section>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="card-head">
+        <h3 class="card-title" id="modalTitle">Modal</h3>
+        <button class="btn sm ghost" id="modalCloseBtn">✕</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORE_KEY = "forja_jahaziel_v3_state";
+      var LEGACY_KEY = "forja_jahaziel_v2_state";
+
+      /* ============ GEMINI API HELPER ============ */
+      var GEMINI_API_KEY = ""; // Runtime key injection (optional fallback)
+      var API_KEY_STORE = "forja_jahaziel_v3_gemini_key";
+      var MODEL_STORE = "forja_jahaziel_v3_gemini_model";
+      var DEFAULT_GEMINI_MODEL = "gemini-3-flash-preview";
+
+      function getStoredApiKey() {
+        try {
+          var saved = localStorage.getItem(API_KEY_STORE);
+          if (saved && saved.trim()) return saved.trim();
+        } catch (e) {}
+        return (GEMINI_API_KEY || "").trim();
+      }
+
+      function getStoredModel() {
+        try {
+          var saved = localStorage.getItem(MODEL_STORE);
+          if (saved && saved.trim()) return saved.trim();
+        } catch (e) {}
+        return DEFAULT_GEMINI_MODEL;
+      }
+
+      function buildGeminiUrl() {
+        var key = getStoredApiKey();
+        var model = encodeURIComponent(getStoredModel());
+        return "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
+      }
+
+      function formatAiErrorHtml(err, fallbackText) {
+        if (err && err.code === "NO_KEY") {
+          return '<div class="ai-output" style="border-color:var(--gold-border);">' +
+            '<strong>Mentor IA sin clave configurada.</strong> Configura tu API key de Gemini en <strong>Perfil y Respaldo</strong> (se guarda solo en este dispositivo).' +
+            '<div class="btn-row" style="margin-top:8px;"><button type="button" class="btn sm gold" data-go="perfil">Ir a Perfil y Respaldo</button></div>' +
+            '</div>';
+        }
+        var msg = (err && err.userMessage) ? esc(err.userMessage) : esc(fallbackText || "No se pudo conectar con Gemini API en este momento. Intenta de nuevo en unos segundos.");
+        return '<div class="ai-output" style="border-color:var(--coral-border);">' + msg + '</div>';
+      }
+
+      function buildSystemPrompt() {
+        return [
+          "Eres el 'Mentor IA · Forja', diseñado específicamente para la arquitectura de vida de Jahaziel.",
+          "Tono: sereno, profesional, filosófico, respetuoso de la fe cristiana, sobrio, firme y práctico. Nunca adules, nunca condenes de forma paralizante, nunca uses frases vacías de autoayuda.",
+          "Límite indispensable: NO sustituyes la oración personal, la conciencia moral ni el acompañamiento humano real (mentor o amigo de fe). Eres un espejo socrático, arquitecto de estudio y apoyo para pensar en frío.",
+          "Regla de rigor: nunca inventes datos personales de Jahaziel que no estén en el contexto (no inventes su edad, carrera exacta de Área 3 ni el nombre de su mentor).",
+          "Responde siempre en español, con estructura limpia usando párrafos cortos, negritas estratégicas y listas cuando ayuden a la claridad."
+        ].join("\n");
+      }
+
+      function buildUserContext() {
+        var allS = SETUP_ITEMS.length;
+        var sDone = SETUP_ITEMS.filter(function (i) { return !!state.setupDone[i.id]; }).length;
+        var reds = state.topics.filter(function (t) { return t.status === "rojo"; }).map(function (t) { return t.subject + ": " + t.topic; });
+        var ambers = state.topics.filter(function (t) { return t.status === "amarillo"; }).map(function (t) { return t.subject + ": " + t.topic; });
+        var lastLogs = state.gymLogs.slice(-5);
+        var avgSleep = lastLogs.length ? (lastLogs.reduce(function (a, b) { return a + (Number(b.sleep) || 0); }, 0) / lastLogs.length).toFixed(1) : "sin registros";
+        var avgGym = lastLogs.length ? Math.round(lastLogs.reduce(function (a, b) { return a + (Number(b.mins) || 0); }, 0) / lastLogs.length) : "sin registros";
+        var avgEn = lastLogs.length ? (lastLogs.reduce(function (a, b) { return a + (Number(b.energy) || 0); }, 0) / lastLogs.length).toFixed(1) : "sin registros";
+
+        return [
+          "CONTEXTO ACTUAL DE " + (state.profile.name || "Jahaziel").toUpperCase() + ":",
+          "- Meta específica Área 3: " + (state.profile.career || "No especificada aún"),
+          "- Persona de confianza/mentor: " + (state.profile.mentor || "No especificado aún"),
+          "- Plan de Arranque: " + sDone + "/" + allS + " pasos completados.",
+          "- Horas UNAM esta semana: " + getWeekHoursTotal().toFixed(1) + " / " + (state.profile.weekGoal || 10) + " h.",
+          "- Racha «Primero Dios»: " + getGodStreak() + " días.",
+          "- Victorias anti-impulso acumuladas: " + (state.victories || 0) + ".",
+          "- Último Puente de Hemingway: " + (state.hemingway || "Sin escribir aún"),
+          "- Promedio reciente: sueño " + avgSleep + " h | gym " + avgGym + " min | energía mental " + avgEn + "/10.",
+          "- Temas Área 3 en ROJO (" + reds.length + "): " + (reds.slice(0, 6).join("; ") || "ninguno"),
+          "- Temas Área 3 en AMARILLO (" + ambers.length + "): " + (ambers.slice(0, 6).join("; ") || "ninguno")
+        ].join("\n");
+      }
+
+      async function callGemini(userPrompt, extraHistory) {
+        var key = getStoredApiKey();
+        if (!key) {
+          var noKeyErr = new Error("NO_KEY");
+          noKeyErr.code = "NO_KEY";
+          throw noKeyErr;
+        }
+
+        var contents = [];
+        if (extraHistory && extraHistory.length) {
+          var recent = extraHistory.slice(-8);
+          for (var i = 0; i < recent.length; i++) {
+            var m = recent[i];
+            if (!m || !m.text) continue;
+            var role = m.role === "user" ? "user" : "model";
+            if (!contents.length && role === "model") continue;
+            if (contents.length && contents[contents.length - 1].role === role) {
+              contents[contents.length - 1].parts[0].text += "\n\n" + m.text;
+            } else {
+              contents.push({ role: role, parts: [{ text: m.text }] });
+            }
+          }
+        }
+        var currentText = buildUserContext() + "\n\nSOLICITUD:\n" + userPrompt;
+        if (contents.length && contents[contents.length - 1].role === "user") {
+          contents[contents.length - 1].parts[0].text += "\n\n" + currentText;
+        } else {
+          contents.push({ role: "user", parts: [{ text: currentText }] });
+        }
+
+        var payload = {
+          contents: contents,
+          systemInstruction: { parts: [{ text: buildSystemPrompt() }] }
+        };
+
+        var url = buildGeminiUrl();
+        var delays = [1000, 2000, 4000];
+        for (var attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            var res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              var httpErr = new Error("HTTP " + res.status);
+              httpErr.status = res.status;
+              if (res.status === 400 || res.status === 401 || res.status === 403) {
+                httpErr.userMessage = "Clave de Gemini inválida o sin permiso (HTTP " + res.status + "). Revísala en Perfil y Respaldo.";
+                httpErr.noRetry = true;
+              } else if (res.status === 404) {
+                httpErr.userMessage = "Modelo «" + getStoredModel() + "» no encontrado (HTTP 404). Ajusta el modelo en Perfil y Respaldo.";
+                httpErr.noRetry = true;
+              } else if (res.status === 429) {
+                httpErr.userMessage = "Límite de peticiones alcanzado (HTTP 429). Espera unos segundos e intenta de nuevo.";
+              } else {
+                httpErr.userMessage = "Error del servicio de Gemini (HTTP " + res.status + "). Intenta de nuevo en unos segundos.";
+              }
+              throw httpErr;
+            }
+            var data = await res.json();
+            var text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+            if (!text) {
+              var emptyErr = new Error("Respuesta vacía");
+              emptyErr.userMessage = "Gemini devolvió una respuesta vacía. Intenta reformular la solicitud.";
+              emptyErr.noRetry = true;
+              throw emptyErr;
+            }
+            return text;
+          } catch (err) {
+            if (!err.noRetry && attempt < delays.length) {
+              await new Promise(function (r) { setTimeout(r, delays[attempt]); });
+            } else {
+              throw err;
+            }
+          }
+        }
+      }
+
+      function renderMarkdownLite(md) {
+        var safe = esc(md || "");
+        safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+        var lines = safe.split(/\r?\n/);
+        var out = [], inList = false;
+        lines.forEach(function (line) {
+          var t = line.trim();
+          if (/^[-*•]\s+/.test(t)) {
+            if (!inList) { out.push("<ul>"); inList = true; }
+            out.push("<li>" + t.replace(/^[-*•]\s+/, "") + "</li>");
+          } else {
+            if (inList) { out.push("</ul>"); inList = false; }
+            if (t) out.push("<p>" + t + "</p>");
+          }
+        });
+        if (inList) out.push("</ul>");
+        return out.join("");
+      }
+
+      function loadingHtml(label) {
+        return '<div class="ai-output"><span class="ai-loading"><span class="ai-dot"></span><span class="ai-dot"></span><span class="ai-dot"></span>' + esc(label || "Consultando al Mentor IA…") + '</span></div>';
+      }
+
+      /* ============ CURATED DATA ============ */
+      var INITIAL_QUOTES = [
+        { cat: "Fe", text: "Sobre toda cosa guardada, guarda tu corazón; porque de él mana la vida.", ref: "Proverbios 4:23 · Sabiduría bíblica (RVR1960)", note: "Custodiar la atención es custodiar la dirección de la vida entera." },
+        { cat: "Fe", text: "Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio.", ref: "2 Timoteo 1:7 · Sabiduría bíblica (RVR1960)", note: "El dominio propio no es represión fría; es fruto de fortaleza interior." },
+        { cat: "Fe", text: "Encomienda a Jehová tus obras, y tus pensamientos serán afirmados.", ref: "Proverbios 16:3 · Sabiduría bíblica (RVR1960)", note: "El orden del pensamiento sigue a la entrega honesta del propósito." },
+        { cat: "Clásica", text: "No es que tengamos poco tiempo, sino que perdemos mucho.", ref: "Séneca · Sabiduría clásica", note: "Proteger tus 5 bloques de 2 h vale más que desvelarte improvisando." },
+        { cat: "Clásica", text: "Tienes poder sobre tu mente, no sobre los acontecimientos externos.", ref: "Marco Aurelio · Sabiduría clásica", note: "Tu responsabilidad hoy está en tus hábitos y tu respuesta, no en el ruido externo." },
+        { cat: "Principio FORJA", text: "No perseguimos motivación emocional; construimos una arquitectura que sostenga la fidelidad.", ref: "Principio FORJA", note: "Un buen entorno vence al impulso incluso en los días de cansancio." },
+        { cat: "Principio FORJA", text: "Primero Dios, luego la pantalla. El orden gana la mañana antes de empezar.", ref: "Principio FORJA", note: "Quien define el primer estímulo de tu día gobierna tu atención." },
+        { cat: "Principio FORJA", text: "El secreto alimenta la caída; la rendición de cuentas en luz devuelve la libertad.", ref: "Principio FORJA", note: "La comunidad madura rompe el aislamiento donde crecen las tentaciones." }
+      ];
+
+      var SETUP_ITEMS = [
+        { id: "s1", cat: "Día 1: Entorno y Blindaje", label: "Sacar el celular de tu cuarto para dormir y conseguir un reloj/despertador físico", sub: "También úsalo para medir los bloques de 90 min", why: "Elimina el scroll nocturno y la exposición a dopamina rápida en los primeros minutos del día, protegiendo sueño y foco." },
+        { id: "s2", cat: "Día 1: Entorno y Blindaje", label: "Activar bloqueadores de contenido adulto / filtros DNS en teléfono y PC", sub: "Idealmente con contraseña en custodia de una persona de confianza", why: "Añade fricción técnica real en momentos de vulnerabilidad donde la fuerza de voluntad sola se debilita." },
+        { id: "s3", cat: "Día 1: Entorno y Blindaje", label: "Aplicar el Método de las 5 Cosas en tu cuarto y dejar solo un escritorio limpio", sub: "1. Basura · 2. Trastes · 3. Ropa · 4. Con lugar · 5. Sin lugar", why: "Reduce la carga visual que genera fatiga silenciosa y prepara un espacio asociado únicamente al estudio." },
+        { id: "s4", cat: "Ancla con Dios y Dirección", label: "Definir un mentor, amigo de fe o adulto de confianza para rendición de cuentas semanal", sub: "Rompe el secreto y valida tu avance UNAM", why: "Traer las luchas a la luz desactiva la vergüenza paralizante y convierte tu proceso en un camino acompañado." },
+        { id: "s5", cat: "Ancla con Dios y Dirección", label: "Establecer tu cita fija de 15–20 min con Dios ANTES de tocar cualquier pantalla", sub: "Gratitud, lectura, sinceridad y encomienda", why: "Reordena tu identidad antes de que el mundo externo te dicte urgencias, comparaciones o tentaciones." },
+        { id: "s6", cat: "Ancla con Dios y Dirección", label: "Escribir en papel tus 5–12 Problemas Favoritos y los 3 únicos frentes activos", sub: "1. Dios · 2. Examen UNAM · 3. Salud física sostenible", why: "Filtra lo secundario y te protege de la dispersión de intentar arreglar diez áreas al mismo tiempo." },
+        { id: "s7", cat: "Sistema UNAM (10h/semana)", label: "Crear las 4 carpetas PARA (Proyectos, Áreas, Recursos, Archivos) en Drive/Notion", sub: "Un hogar exacto para cada apunte y banco de reactivos", why: "Elimina minutos perdidos buscando archivos y te permite entrar directo a estudio profundo." },
+        { id: "s8", cat: "Sistema UNAM (10h/semana)", label: "Armar tu Tabla de Repaso Retrospectiva de Área 3 en hoja de cálculo (rojo/amarillo/verde)", sub: "Integrada en la pestaña Sistema UNAM", why: "Fuerza estudio activo por dominio real: atacas primero lo rojo en lugar de releer lo que ya dominas." },
+        { id: "s9", cat: "Sistema UNAM (10h/semana)", label: "Completar tu primera semana de 10 horas exactas (5 bloques de 2 h + Puente de Hemingway)", sub: "Constancia sobre maratones agotadores", why: "Consolida evidencia real de disciplina sostenible y evita el ciclo de sobreexigencia y abandono." },
+        { id: "s10", cat: "Energía y Anti-Impulsos", label: "Escribir en papel tu Dopamenu y pegarlo en la pared", sub: "Entradas, platos fuertes, guarniciones y postres conscientes", why: "Cuando hay fatiga o aburrimiento, el cerebro necesita alternativas sanas visibles al instante." },
+        { id: "s11", cat: "Energía y Anti-Impulsos", label: "Escribir y pegar tus 4 reglas Si…, entonces… contra el sueño y la lujuria", sub: "Intenciones de implementación automáticas", why: "Decidir en frío exactamente qué harás en caliente evita negociar con el impulso." },
+        { id: "s12", cat: "Energía y Anti-Impulsos", label: "Probar una semana reduciendo tus 3 h de gym a 75–90 min enfocados y medir energía mental", sub: "Con luz solar matutina y 8–9 h de sueño", why: "La mayordomía física busca energía para tu vocación, no agotamiento crónico del sistema nervioso." }
+      ];
+
+      var ENCYCLOPEDIA = [
+        { cat: "Entorno", title: "Celular fuera del cuarto y reloj físico", why: "Tener el celular en la almohada sabotea el sueño profundo y entrega tu primera hora a algoritmos.", func: "Separa físicamente descanso y conectividad; el reloj físico mide tus bloques de 90 min.", phil: "El orden externo resguarda la libertad interior.", use: "Cárgalo fuera antes de tu hora límite y nunca lo metas para «solo ver la hora»." },
+        { cat: "Entorno", title: "Bloqueadores DNS con persona de confianza", why: "En momentos de cansancio o soledad, la voluntad sola es vulnerable.", func: "Bloquea dominios de riesgo a nivel de red/dispositivo con contraseña externa.", phil: "La humildad reconoce límites y construye muros prudentes.", use: "No guardes la contraseña tú mismo ni uses atajos para desactivarlos." },
+        { cat: "Entorno", title: "Método de las 5 Cosas", why: "Un cuarto caótico produce parálisis al no saber por dónde empezar.", func: "Ordena en 5 categorías fijas: basura, trastes, ropa, con lugar y sin lugar.", phil: "Tu espacio existe para servir a tu vocación, no tú para servir al espacio.", use: "Prioriza dejar tu escritorio despejado en 5–10 minutos." },
+        { cat: "Fe y Dirección", title: "Rendición de cuentas semanal", why: "El secreto y la vergüenza alimentan los ciclos de recaída.", func: "Resumen sobrio semanal compartido con un mentor o amigo de fe.", phil: "Caminar en la luz desarma la hipocresía y fortalece la comunidad.", use: "Reporta hechos reales sin exagerar ni esconder tropiezos." },
+        { cat: "Fe y Dirección", title: "Cita con Dios antes de pantallas", why: "Si tu primer alimento es el ruido digital, arrancas fragmentado.", func: "15–20 min de gratitud, lectura bíblica, sinceridad y encomienda.", phil: "Busca primero la raíz para que el fruto de tus obras tenga firmeza.", use: "Mantenla breve y constante; incluso 10 min fieles valen más que 0." },
+        { cat: "Fe y Dirección", title: "5–12 Problemas Favoritos", why: "Sin preguntas rectoras, consumes información sin criterio.", func: "Lista corta de preguntas que guían lo que lees, estudias y decides.", phil: "La sabiduría comienza con formular las preguntas correctas.", use: "Revísalas cuando sientas que tu atención se dispersa." },
+        { cat: "Aprendizaje UNAM", title: "Método PARA", why: "Buscar PDFs y notas perdidas drena energía antes de estudiar.", func: "Divide todo en Proyectos, Áreas, Recursos y Archivos.", phil: "La claridad externa libera la mente para pensar con profundidad.", use: "Mueve lo terminado a Archivos al cerrar cada mes." },
+        { cat: "Aprendizaje UNAM", title: "Tabla de Repaso Retrospectiva (Área 3)", why: "Releer lo que ya sabes da falsa seguridad.", func: "Clasifica temas en rojo (no dominado), amarillo (repasar) y verde (dominado).", phil: "La verdad sobre tu dominio actual es el primer paso para mejorar.", use: "Dedica tus bloques a convertir rojos en amarillos y verdes." },
+        { cat: "Aprendizaje UNAM", title: "10 h exactas (5 bloques de 2 h)", why: "Los maratones impredecibles llevan al agotamiento y al abandono.", func: "Fija una cadencia sostenible y verificable semana tras semana.", phil: "La constancia humilde vence a la intensidad fugaz.", use: "Cumple tus 5 bloques aunque un día tengas menos ganas." },
+        { cat: "Aprendizaje UNAM", title: "Puente de Hemingway", why: "Empezar en frío aumenta la procrastinación.", func: "Nota de 1–2 líneas escrita al final del bloque indicando el punto exacto de reinicio.", phil: "Dejar la tarea preparada honra al yo futuro.", use: "Escríbelo siempre 2 minutos antes de cerrar el estudio." },
+        { cat: "Dopamina y Energía", title: "Dopamenu", why: "El aburrimiento sin plan empuja hacia distracciones destructivas.", func: "Lista visible de Entradas, Platos Fuertes, Guarniciones y Postres sanos.", phil: "No basta con prohibir lo dañino; hay que cultivar placeres nobles.", use: "Pégalo en la pared para elegir en segundos." },
+        { cat: "Dopamina y Energía", title: "4 Reglas «Si…, entonces…»", why: "Improvisar ante el sueño o la lujuria casi siempre falla.", func: "Automatiza una acción física concreta frente a cada disparador.", phil: "La prudencia decide en calma lo que ejecutará en tormenta.", use: "Ejecútalas físicamente en menos de 10 segundos." },
+        { cat: "Dopamina y Energía", title: "Gym sostenible (75–90 min vs 3 h)", why: "Entrenar 3 h agota la reserva cognitiva necesaria para Área 3.", func: "Optimiza fuerza, luz solar matutina y 8–9 h de sueño midiendo energía mental.", phil: "El cuerpo es mayordomía, no un ídolo que deba drenar tu mente.", use: "Compara tu energía 1–10 después de entrenar 75–90 min." },
+        { cat: "IA y Criterio", title: "Mentor IA · Forja", why: "Cuando estás atascado o fatigado, cuesta ver el siguiente paso en frío.", func: "Cruza tus métricas reales para diseñar bloques, auditar energía y formular preguntas socráticas.", phil: "La tecnología es excelente siervo y pésimo señor.", use: "Úsalo para pensar mejor, nunca para delegar tu conciencia ni tu oración." }
+      ];
+
+      var DAILY_HABITS = [
+        { id: "cel", label: "Celular fuera del cuarto anoche" },
+        { id: "dios", label: "Cita con Dios 15–20 min antes de pantallas" },
+        { id: "sol", label: "Luz solar matutina (10–15 min)" },
+        { id: "unam", label: "Bloque UNAM (2 h) + Puente de Hemingway" },
+        { id: "gym", label: "Gym sostenible (75–90 min)" },
+        { id: "sueno", label: "Meta de sueño 8–9 h" }
+      ];
+
+      var UNAM_SUBJECTS = ["Español", "Matemáticas", "Física", "Química", "Biología", "Historia Universal", "Historia de México", "Geografía", "Literatura"];
+      var INITIAL_TOPICS = [
+        { id: "t1", subject: "Español", topic: "Comprensión lectora y función de la lengua", status: "amarillo", count: 0, last: "" },
+        { id: "t2", subject: "Español", topic: "Ortografía, acentuación y puntuación", status: "rojo", count: 0, last: "" },
+        { id: "t3", subject: "Matemáticas", topic: "Álgebra: ecuaciones, productos notables y factorización", status: "rojo", count: 0, last: "" },
+        { id: "t4", subject: "Matemáticas", topic: "Funciones, recta y desigualdades", status: "rojo", count: 0, last: "" },
+        { id: "t5", subject: "Física", topic: "Cinemática y leyes de Newton", status: "rojo", count: 0, last: "" },
+        { id: "t6", subject: "Química", topic: "Balanceo, estequiometría y pH", status: "rojo", count: 0, last: "" },
+        { id: "t7", subject: "Historia Universal", topic: "Revolución Industrial y Guerras Mundiales", status: "amarillo", count: 0, last: "" },
+        { id: "t8", subject: "Historia de México", topic: "Independencia, Reforma y Porfiriato", status: "amarillo", count: 0, last: "" },
+        { id: "t9", subject: "Historia de México", topic: "Revolución Mexicana y México contemporáneo", status: "rojo", count: 0, last: "" },
+        { id: "t10", subject: "Geografía", topic: "Geografía física de México y economía", status: "amarillo", count: 0, last: "" },
+        { id: "t11", subject: "Literatura", topic: "Corrientes literarias y figuras retóricas", status: "rojo", count: 0, last: "" }
+      ];
+
+      var INITIAL_DOPAMENU = {
+        entradas: ["Agua fría en la cara", "20 sentadillas rápidas", "5 min de luz solar", "Respiración 4-7-8 (2 min)"],
+        platos: ["Gym enfocado 75–90 min", "Leer 10 páginas en papel", "Caminar 20 min sin audífonos", "Orar y escribir en diario"],
+        guarniciones: ["Música instrumental tranquila", "Té o café moderado", "Escritorio despejado"],
+        postres: ["1 episodio con límite", "20 min de juego tras bloque UNAM", "Conversación con amigo o familia"]
+      };
+
+      var INITIAL_RULES = [
+        { id: "r1", si: "siento sueño pesado en mi bloque de estudio", entonces: "me levanto al instante, agua fría en la cara, 20 sentadillas y vuelvo 15 min con reloj físico." },
+        { id: "r2", si: "aparece un impulso o tentación de lujuria", entonces: "dejo el celular en otro cuarto, salgo físicamente de la habitación, respiro 4-7-8 y camino 5 min en oración." },
+        { id: "r3", si: "llega mi hora límite de dormir", entonces: "cargo el celular fuera del cuarto y dejo listo el despertador físico." },
+        { id: "r4", si: "negocio «solo 5 minutos» en redes", entonces: "cierro la pestaña, abro mi Puente de Hemingway o elijo una Entrada del Dopamenu." }
+      ];
+
+      var GOD_STEPS = [
+        { label: "1. Gratitud y silencio", mins: "2 min", desc: "Respira lento antes de abrir pantallas." },
+        { label: "2. Lectura bíblica", mins: "7 min", desc: "Lee despacio y subraya una verdad." },
+        { label: "3. Sinceridad y oración", mins: "6 min", desc: "Confiesa luchas y entrega tu día." },
+        { label: "4. Encomienda", mins: "1 min", desc: "Escribe una línea concreta de obediencia." }
+      ];
+
+      var FIVE_STEPS = [
+        { id: "f1", title: "1. Basura", desc: "Envolturas, papeles y tickets a la bolsa." },
+        { id: "f2", title: "2. Trastes", desc: "Sácalos todos a la cocina." },
+        { id: "f3", title: "3. Ropa", desc: "Sucia al cesto, limpia en su lugar." },
+        { id: "f4", title: "4. Con lugar", desc: "Regresa cada objeto a su sitio." },
+        { id: "f5", title: "5. Sin lugar", desc: "Júntalas en una caja y despeja el escritorio." }
+      ];
+
+      /* ============ UTILS ============ */
+      function pad2(n) { return n < 10 ? "0" + n : String(n); }
+      function todayKey() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+      function shiftKey(key, delta) { var p = key.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]); d.setDate(d.getDate() + delta); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+      function fmtDateLong(key) { var p = key.split("-").map(Number), d = new Date(p[0], p[1] - 1, p[2]); return d.toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+      function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function uid(p) { return p + "_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+
+      function defaultState() {
+        return {
+          theme: "dark",
+          profile: { name: "Jahaziel", career: "", weekGoal: 10, bedtime: "22:30", mentor: "" },
+          quoteIndex: 0,
+          quoteCat: "Todas",
+          setupDone: {},
+          daily: {},
+          hemingway: "",
+          victories: 0,
+          weekBlocks: [
+            { id: "b1", day: "Lunes", subject: "Matemáticas", mins: 120, done: false },
+            { id: "b2", day: "Martes", subject: "Historia de México", mins: 120, done: false },
+            { id: "b3", day: "Miércoles", subject: "Español", mins: 120, done: false },
+            { id: "b4", day: "Jueves", subject: "Física / Química", mins: 120, done: false },
+            { id: "b5", day: "Viernes", subject: "Historia Universal", mins: 120, done: false }
+          ],
+          extraStudyHours: 0,
+          topics: INITIAL_TOPICS.slice(),
+          problems: [
+            { id: "p1", text: "¿Qué hábitos concretos me acercan hoy a ser un hombre de fe y dominio propio?" },
+            { id: "p2", text: "¿Qué temas de Área 3 en rojo me darán mayor avance esta semana?" },
+            { id: "p3", text: "¿Qué duración de gym protege mi fuerza sin robarme energía mental?" }
+          ],
+          godJournal: [],
+          accPrayer: "",
+          dopamenu: JSON.parse(JSON.stringify(INITIAL_DOPAMENU)),
+          rules: INITIAL_RULES.slice(),
+          gymLogs: [],
+          fiveDone: {},
+          chatHistory: [
+            { role: "model", text: "Bienvenido, Jahaziel. Soy el **Mentor IA · Forja**.\n\nNo sustituyo tu oración personal ni el acompañamiento humano real, pero estoy aquí como espejo socrático y arquitecto de estudio usando tus datos locales.\n\n¿Qué bloque, decisión o excusa quieres examinar hoy en frío?" }
+          ]
+        };
+      }
+
+      function mergeState(parsed) {
+        var def = defaultState();
+        if (!parsed || typeof parsed !== "object") return def;
+        var out = Object.assign({}, def, parsed);
+        out.profile = Object.assign({}, def.profile, parsed.profile || {});
+        out.dopamenu = Object.assign({}, def.dopamenu, parsed.dopamenu || {});
+        out.setupDone = (parsed.setupDone && typeof parsed.setupDone === "object") ? parsed.setupDone : {};
+        out.daily = (parsed.daily && typeof parsed.daily === "object") ? parsed.daily : {};
+        out.fiveDone = (parsed.fiveDone && typeof parsed.fiveDone === "object") ? parsed.fiveDone : {};
+        if (!Array.isArray(parsed.weekBlocks) || !parsed.weekBlocks.length) out.weekBlocks = def.weekBlocks;
+        if (!Array.isArray(parsed.topics)) out.topics = def.topics;
+        if (!Array.isArray(parsed.problems)) out.problems = def.problems;
+        if (!Array.isArray(parsed.rules)) out.rules = def.rules;
+        if (!Array.isArray(parsed.gymLogs)) out.gymLogs = [];
+        if (!Array.isArray(parsed.godJournal)) out.godJournal = [];
+        if (!Array.isArray(parsed.chatHistory) || !parsed.chatHistory.length) out.chatHistory = def.chatHistory;
+        return out;
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (raw) return mergeState(JSON.parse(raw));
+          // Migración segura desde v2
+          var old = localStorage.getItem(LEGACY_KEY);
+          if (old) {
+            var migrated = mergeState(JSON.parse(old));
+            localStorage.setItem(STORE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        } catch (e) {}
+        return defaultState();
+      }
+      function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+      var state = loadState();
+      var encFilter = "Todas";
+      var focusTop3 = false;
+      var retroColorFilter = "todos";
+      var retroSubjectFilter = "Todas";
+      var fTimer = { mins: 90, name: "Bloque 90 min", left: 5400, running: false, id: null };
+      var gTimer = { left: 960, running: false, id: null };
+      var breathInterval = null;
+      var toastTimer = null;
+
+      function ensureDaily(k) {
+        if (!state.daily[k]) state.daily[k] = { checks: {} };
+        return state.daily[k];
+      }
+      function getGodStreak() {
+        var cur = todayKey();
+        if (!(state.daily[cur] && state.daily[cur].checks && state.daily[cur].checks.dios)) cur = shiftKey(cur, -1);
+        var c = 0;
+        while (state.daily[cur] && state.daily[cur].checks && state.daily[cur].checks.dios) { c++; cur = shiftKey(cur, -1); }
+        return c;
+      }
+      function getWeekHoursTotal() {
+        var m = 0; state.weekBlocks.forEach(function (b) { if (b.done) m += Number(b.mins) || 0; });
+        return Math.round(((m / 60) + (Number(state.extraStudyHours) || 0)) * 10) / 10;
+      }
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg; el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2800);
+      }
+      function openModal(title, html) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalContent").innerHTML = html;
+        document.getElementById("modalBackdrop").classList.add("open");
+        if (window.lucide) window.lucide.createIcons();
+      }
+      function closeModal() {
+        document.getElementById("modalBackdrop").classList.remove("open");
+        if (breathInterval) { clearInterval(breathInterval); breathInterval = null; }
+      }
+      function applyTheme() {
+        var t = state.theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        document.getElementById("metaThemeColor").setAttribute("content", t === "light" ? "#F6F2E9" : "#0A0D12");
+        document.getElementById("themeLabel").textContent = t === "light" ? "Papel Marfil" : "Obsidiana Nocturna";
+        document.getElementById("themeIcon").textContent = t === "light" ? "☀️" : "🌙";
+        document.getElementById("mobileThemeBtn").textContent = t === "light" ? "🌙" : "☀️";
+      }
+      function syncLucide() {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      }
+
+      function switchView(v) {
+        var target = document.getElementById("view-" + v);
+        if (!target) return;
+        document.querySelectorAll(".view").forEach(function (el) { el.classList.toggle("active", el === target); });
+        document.querySelectorAll("[data-view]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-view") === v); });
+        document.getElementById("mobileDrawer").classList.remove("open");
+        if (v === "mentor") {
+          var box = document.getElementById("chatMessages");
+          if (box) box.scrollTop = box.scrollHeight;
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ============ RENDERS ============ */
+      function renderInicio() {
+        var hr = new Date().getHours();
+        var g = hr < 12 ? "Buenos días" : (hr < 19 ? "Buenas tardes" : "Buenas noches");
+        document.getElementById("greetingTitle").textContent = g + ", " + (state.profile.name || "Jahaziel");
+        document.getElementById("todayDateEyebrow").textContent = fmtDateLong(todayKey());
+        document.getElementById("frontUnamGoal").textContent = state.profile.weekGoal || 10;
+
+        var pool = INITIAL_QUOTES.filter(function (q) { return state.quoteCat === "Todas" || q.cat === state.quoteCat; });
+        var q = pool[Math.abs(state.quoteIndex) % pool.length];
+        document.getElementById("quoteText").textContent = "«" + q.text + "»";
+        document.getElementById("quoteRef").textContent = "— " + q.ref;
+        document.getElementById("quoteNote").textContent = q.note;
+        document.getElementById("quoteCategoryBadge").textContent = q.cat;
+
+        var sDone = SETUP_ITEMS.filter(function (i) { return !!state.setupDone[i.id]; }).length;
+        document.getElementById("kpiSetup").textContent = sDone + "/12";
+        var wk = getWeekHoursTotal(), goal = Number(state.profile.weekGoal) || 10;
+        document.getElementById("kpiWeekHrs").textContent = wk.toFixed(1);
+        document.getElementById("kpiWeekGoalSub").textContent = "de " + goal.toFixed(1) + " h objetivo";
+        document.getElementById("kpiGodStreak").textContent = getGodStreak();
+        document.getElementById("kpiVictories").textContent = state.victories || 0;
+
+        var hEl = document.getElementById("homeHemingwayInput");
+        if (document.activeElement !== hEl) hEl.value = state.hemingway || "";
+
+        var dObj = ensureDaily(todayKey()), cnt = 0;
+        document.getElementById("dailyChecksContainer").innerHTML = DAILY_HABITS.map(function (h) {
+          var on = !!dObj.checks[h.id]; if (on) cnt++;
+          var dots = "";
+          for (var i = 6; i >= 0; i--) {
+            var dk = shiftKey(todayKey(), -i);
+            var ok = !!(state.daily[dk] && state.daily[dk].checks && state.daily[dk].checks[h.id]);
+            dots += '<span class="s-dot ' + (ok ? "on" : "") + '"></span>';
+          }
+          return '<div class="check-row ' + (on ? "done" : "") + '" style="padding:8px 11px;">' +
+            '<div class="check-tap" data-dcheck="' + h.id + '"><div class="chk-box">' + (on ? "✓" : "") + '</div>' +
+            '<div class="chk-body"><div class="chk-title" style="font-size:0.83rem;">' + esc(h.label) + '</div></div></div>' +
+            '<div class="streak-dots">' + dots + '</div></div>';
+        }).join("");
+        document.getElementById("dailyCheckCount").textContent = cnt + "/6";
+      }
+
+      function renderFilosofia() {
+        var list = ENCYCLOPEDIA.filter(function (e) { return encFilter === "Todas" || e.cat === encFilter; });
+        document.getElementById("encyclopediaGrid").innerHTML = list.map(function (e) {
+          return '<div class="enc-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+              '<div style="font-family:var(--font-serif);font-size:1.25rem;font-weight:700;">' + esc(e.title) + '</div>' +
+              '<span class="pill gold">' + esc(e.cat) + '</span>' +
+            '</div>' +
+            '<div class="enc-block"><span class="lbl-mini">Por qué se creó (el problema real)</span>' + esc(e.why) + '</div>' +
+            '<div class="enc-block"><span class="lbl-mini">Para qué sirve (función práctica)</span>' + esc(e.func) + '</div>' +
+            '<div class="enc-block"><span class="lbl-mini">Fundamento filosófico y espiritual</span>' + esc(e.phil) + '</div>' +
+            '<div class="enc-block"><span class="lbl-mini">Cómo usarla sin autoengaño</span>' + esc(e.use) + '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      function renderChat() {
+        var box = document.getElementById("chatMessages");
+        box.innerHTML = state.chatHistory.map(function (m) {
+          var isU = m.role === "user";
+          return '<div class="chat-msg ' + (isU ? "user" : "ai") + '">' +
+            '<span class="msg-meta">' + (isU ? esc(state.profile.name || "Jahaziel") : "Mentor IA · Forja") + '</span>' +
+            (isU ? esc(m.text) : renderMarkdownLite(m.text)) +
+          '</div>';
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function renderArranque() {
+        var done = SETUP_ITEMS.filter(function (i) { return !!state.setupDone[i.id]; }).length;
+        var pct = Math.round((done / SETUP_ITEMS.length) * 100);
+        document.getElementById("setupGlobalText").textContent = done + " / 12 (" + pct + "%)";
+        document.getElementById("setupGlobalBar").style.width = pct + "%";
+
+        var items = focusTop3 ? SETUP_ITEMS.filter(function (i) { return !state.setupDone[i.id]; }).slice(0, 3) : SETUP_ITEMS;
+        var cats = [];
+        items.forEach(function (i) { if (cats.indexOf(i.cat) === -1) cats.push(i.cat); });
+
+        document.getElementById("setupCategoriesList").innerHTML = cats.map(function (cat) {
+          var rows = items.filter(function (i) { return i.cat === cat; }).map(function (it) {
+            var on = !!state.setupDone[it.id];
+            return '<div class="check-row ' + (on ? "done" : "") + '">' +
+              '<div class="check-tap" data-scheck="' + it.id + '"><div class="chk-box">' + (on ? "✓" : "") + '</div>' +
+              '<div class="chk-body"><div class="chk-title">' + esc(it.label) + '</div>' +
+              '<div class="chk-sub">' + esc(it.sub) + '</div>' +
+              '<details class="micro-why"><summary>Ver por qué importa</summary><p>' + esc(it.why) + '</p></details>' +
+              '</div></div></div>';
+          }).join("");
+          return '<div class="card"><h2 class="card-title" style="margin-bottom:10px;">' + esc(cat) + '</h2>' + rows + '</div>';
+        }).join("");
+      }
+
+      function renderTimer() {
+        var m = Math.floor(fTimer.left / 60), s = fTimer.left % 60;
+        document.getElementById("timerDigits").textContent = pad2(m) + ":" + pad2(s);
+        document.getElementById("timerToggleBtn").textContent = fTimer.running ? "Pausar" : "Iniciar";
+        document.getElementById("timerStatusLbl").textContent = fTimer.running ? "Enfoque activo…" : "Listo para empezar";
+        var off = 578.05 * (1 - fTimer.left / (fTimer.mins * 60));
+        document.getElementById("timerRingArc").setAttribute("stroke-dashoffset", String(off));
+      }
+
+      function renderUNAM() {
+        var wk = getWeekHoursTotal(), goal = Number(state.profile.weekGoal) || 10;
+        document.getElementById("unamHeaderProgress").textContent = wk.toFixed(1) + " / " + goal.toFixed(1) + " h";
+        document.getElementById("unamWeekBar").style.width = Math.min(100, Math.round((wk / goal) * 100)) + "%";
+
+        document.getElementById("weekBlocksList").innerHTML = state.weekBlocks.map(function (b) {
+          return '<div class="check-row ' + (b.done ? "done" : "") + '" style="padding:8px 11px;align-items:center;">' +
+            '<div class="check-tap" data-btoggle="' + b.id + '"><div class="chk-box">' + (b.done ? "✓" : "") + '</div>' +
+            '<div class="chk-body"><div class="chk-title" style="font-size:0.84rem;">' + esc(b.day) + ' · 2.0 h</div>' +
+            '<div class="chk-sub">' + esc(b.subject) + '</div></div></div></div>';
+        }).join("");
+
+        var sel = document.getElementById("retroSubjectFilter");
+        sel.innerHTML = '<option value="Todas">Todas las materias</option>' + UNAM_SUBJECTS.map(function (s) { return '<option>' + s + '</option>'; }).join("");
+        sel.value = retroSubjectFilter;
+
+        var rows = state.topics.filter(function (t) {
+          if (retroSubjectFilter !== "Todas" && t.subject !== retroSubjectFilter) return false;
+          if (retroColorFilter !== "todos" && t.status !== retroColorFilter) return false;
+          return true;
+        });
+        document.getElementById("retroTableBody").innerHTML = rows.map(function (t) {
+          var lbl = t.status === "rojo" ? "No dominado" : (t.status === "amarillo" ? "Repasar" : "Dominado");
+          return '<tr><td><div style="font-weight:600;">' + esc(t.topic) + '</div><div style="font-size:0.72rem;color:var(--muted);">' + esc(t.subject) + '</div></td>' +
+            '<td><button class="traffic-btn ' + t.status + '" data-tcycle="' + t.id + '">' + lbl + '</button></td>' +
+            '<td class="mono">' + (t.count || 0) + '</td><td style="font-size:0.75rem;color:var(--muted);">' + (t.last || "—") + '</td>' +
+            '<td><button class="btn sm" data-treview="' + t.id + '">+1</button></td></tr>';
+        }).join("");
+
+        document.getElementById("problemsList").innerHTML = state.problems.map(function (p, i) {
+          return '<div style="display:flex;gap:8px;align-items:flex-start;background:var(--surface-2);padding:8px 10px;border-radius:9px;font-size:0.82rem;">' +
+            '<span class="pill gold mono">' + (i + 1) + '</span><div style="flex:1;">' + esc(p.text) + '</div>' +
+            '<button class="btn sm ghost" data-pdel="' + p.id + '">✕</button></div>';
+        }).join("");
+        renderTimer();
+      }
+
+      function renderDios() {
+        document.getElementById("godStreakPill").textContent = "Racha: " + getGodStreak() + " días";
+        document.getElementById("godStepsList").innerHTML = GOD_STEPS.map(function (st) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);">' +
+            '<div><div style="font-size:0.83rem;font-weight:700;">' + st.label + '</div><div style="font-size:0.73rem;color:var(--muted);">' + st.desc + '</div></div>' +
+            '<span class="pill gold mono">' + st.mins + '</span></div>';
+        }).join("");
+
+        document.getElementById("godJournalList").innerHTML = state.godJournal.slice().reverse().map(function (j) {
+          return '<div style="padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:6px;font-size:0.79rem;">' +
+            '<div style="color:var(--gold);font-weight:700;">' + esc(j.date) + ' · ' + esc(j.passage) + '</div>' +
+            '<div>' + esc(j.line) + '</div></div>';
+        }).join("") || '<div style="font-size:0.79rem;color:var(--muted);">Aún no hay registros de cita diaria.</div>';
+
+        document.getElementById("accMentor").value = state.profile.mentor || "";
+        document.getElementById("accPrayer").value = state.accPrayer || "";
+      }
+
+      function renderDopamenu() {
+        var meta = [
+          { key: "entradas", title: "Entradas", sub: "5–10 min · reinicio rápido", color: "var(--green)" },
+          { key: "platos", title: "Platos Fuertes", sub: "30–60+ min · recarga real", color: "var(--gold)" },
+          { key: "guarniciones", title: "Guarniciones", sub: "Acompañan el enfoque", color: "var(--unam-hi)" },
+          { key: "postres", title: "Postres conscientes", sub: "Con límite estricto", color: "var(--amber)" }
+        ];
+        document.getElementById("dopamenuGrid").innerHTML = meta.map(function (m) {
+          return '<div class="card" style="margin-bottom:0;"><div class="card-head"><div><h2 class="card-title" style="color:' + m.color + ';">' + m.title + '</h2><div style="font-size:0.73rem;color:var(--muted);">' + m.sub + '</div></div><button class="btn sm" data-dadd="' + m.key + '">+</button></div>' +
+            (state.dopamenu[m.key] || []).map(function (t, i) {
+              return '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--surface-2);border-radius:8px;margin-bottom:5px;font-size:0.82rem;"><span>' + esc(t) + '</span><button class="btn sm ghost" data-ddel="' + m.key + ':' + i + '">✕</button></div>';
+            }).join("") + '</div>';
+        }).join("");
+
+        document.getElementById("rulesList").innerHTML = state.rules.map(function (r, idx) {
+          return '<div style="background:var(--surface-2);border-left:3px solid var(--coral);border-radius:10px;padding:11px 13px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;font-size:0.85rem;">' +
+            '<div><span class="pill coral mono" style="margin-right:6px;">R' + (idx + 1) + '</span><strong>SI</strong> ' + esc(r.si) + ', <strong style="color:var(--gold);">ENTONCES</strong> ' + esc(r.entonces) + '</div>' +
+            '<button class="btn sm ghost" data-rdel="' + r.id + '">✕</button></div>';
+        }).join("");
+      }
+
+      function renderEnergia() {
+        document.getElementById("gymDate").value = todayKey();
+        var box = document.getElementById("gymChartBox");
+        if (!state.gymLogs.length) {
+          box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--muted);font-size:0.82rem;">Sin sesiones registradas todavía. Agrega una a la izquierda.</div>';
+        } else {
+          var maxM = Math.max(120, Math.max.apply(null, state.gymLogs.map(function (g) { return g.mins; })));
+          box.innerHTML = '<div style="height:130px;display:flex;gap:8px;align-items:flex-end;border-bottom:1px solid var(--border);">' +
+            state.gymLogs.slice(-7).map(function (g) {
+              var h = Math.round((g.mins / maxM) * 100), col = g.mins <= 95 ? "var(--green)" : "var(--amber)";
+              return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px;">' +
+                '<span class="mono" style="font-size:0.68rem;color:' + col + ';">' + g.mins + 'm</span>' +
+                '<div style="width:100%;max-width:34px;height:' + Math.max(10, h) + '%;background:' + col + ';border-radius:6px 6px 0 0;"></div>' +
+                '<span style="font-size:0.64rem;color:var(--muted);">E:' + g.energy + '/10</span></div>';
+            }).join("") + '</div>';
+        }
+        var fDone = FIVE_STEPS.filter(function (s) { return !!state.fiveDone[s.id]; }).length;
+        document.getElementById("fiveBar").style.width = Math.round((fDone / 5) * 100) + "%";
+        document.getElementById("fiveStepsList").innerHTML = FIVE_STEPS.map(function (s) {
+          var on = !!state.fiveDone[s.id];
+          return '<div class="check-row ' + (on ? "done" : "") + '"><div class="check-tap" data-five="' + s.id + '"><div class="chk-box">' + (on ? "✓" : "") + '</div><div class="chk-body"><div class="chk-title">' + s.title + '</div><div class="chk-sub">' + s.desc + '</div></div></div></div>';
+        }).join("");
+      }
+
+      function renderGeminiConfig() {
+        var key = getStoredApiKey();
+        var keyInput = document.getElementById("pfApiKey");
+        var modelInput = document.getElementById("pfGeminiModel");
+        var pill = document.getElementById("apiKeyStatusPill");
+        if (keyInput && document.activeElement !== keyInput) keyInput.value = key;
+        if (modelInput && document.activeElement !== modelInput) modelInput.value = getStoredModel();
+        if (pill) {
+          pill.textContent = key ? "Configurada localmente" : "Sin configurar";
+          pill.className = "pill " + (key ? "green" : "amber");
+        }
+      }
+
+      function renderPerfil() {
+        document.getElementById("pfName").value = state.profile.name || "Jahaziel";
+        document.getElementById("pfCareer").value = state.profile.career || "";
+        document.getElementById("pfWeekGoal").value = state.profile.weekGoal || 10;
+        document.getElementById("pfBedtime").value = state.profile.bedtime || "22:30";
+        document.getElementById("pfMentor").value = state.profile.mentor || "";
+        renderGeminiConfig();
+      }
+
+      function renderPrintPoster() {
+        var rHtml = state.rules.map(function (r, i) { return '<li style="margin-bottom:6px;"><strong>' + (i + 1) + '. SI</strong> ' + esc(r.si) + ', <strong>ENTONCES</strong> ' + esc(r.entonces) + '</li>'; }).join("");
+        var dHtml = ["entradas", "platos", "guarniciones", "postres"].map(function (k) {
+          return '<div><h4 style="margin:6px 0 4px;text-transform:uppercase;">' + k + '</h4><ul style="margin:0;padding-left:18px;">' + (state.dopamenu[k] || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+        }).join("");
+        document.getElementById("printPoster").innerHTML =
+          '<h1 style="margin:0 0 4px;font-family:Georgia,serif;">FORJA · Sistema ' + esc(state.profile.name || "Jahaziel") + '</h1>' +
+          '<p style="margin:0 0 12px;color:#4B5563;">Frase Ancla: «' + esc(INITIAL_QUOTES[0].text) + '» — ' + esc(INITIAL_QUOTES[0].ref) + '</p>' +
+          '<div class="print-box"><strong>3 Únicos Frentes:</strong> 1. Dios · 2. Examen UNAM Área 3 (10 h/sem) · 3. Salud Física Sostenible (75–90 min gym + 8–9 h sueño)</div>' +
+          '<div class="print-box"><h3 style="margin:0 0 8px;">Reglas «Si…, entonces…»</h3><ul style="margin:0;padding-left:18px;">' + rHtml + '</ul></div>' +
+          '<div class="print-box"><h3 style="margin:0 0 8px;">Dopamenu</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' + dHtml + '</div></div>';
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderInicio();
+        renderFilosofia();
+        renderChat();
+        renderArranque();
+        renderUNAM();
+        renderDios();
+        renderDopamenu();
+        renderEnergia();
+        renderPerfil();
+        renderPrintPoster();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      /* ============ RESCUE MODAL ============ */
+      function openRescueModal() {
+        var entrada = (state.dopamenu.entradas && state.dopamenu.entradas.length) ? state.dopamenu.entradas[Math.floor(Math.random() * state.dopamenu.entradas.length)] : "Agua fría en la cara";
+        openModal("🛡️ Rescate Anti-Impulsos",
+          '<div class="breath-wrap"><div class="breath-circle" id="breathCircle">Inhala</div><div class="mono" style="font-size:0.75rem;color:var(--muted);">Respiración guiada 4 · 7 · 8</div></div>' +
+          '<div style="font-size:0.8rem;color:var(--green);margin-bottom:8px;"><strong>Entrada rápida del Dopamenu:</strong> ' + esc(entrada) + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;">' +
+            state.rules.slice(0, 4).map(function (r) { return '<div style="font-size:0.77rem;padding:6px 8px;background:var(--surface-2);border-radius:8px;"><strong>SI</strong> ' + esc(r.si) + ' → <strong>ENTONCES</strong> ' + esc(r.entonces) + '</div>'; }).join("") +
+          '</div>' +
+          '<button class="btn gold sm" style="width:100%;margin-bottom:8px;" id="rescueAiBtn">✨ Intervención serena de 2 min con IA</button>' +
+          '<div id="rescueAiBox"></div>' +
+          '<button class="btn green" style="width:100%;margin-top:10px;" id="confirmVictoryBtn">Impulso superado · Registrar victoria (+1)</button>'
+        );
+        var phase = 0, circle = document.getElementById("breathCircle");
+        function runB() {
+          if (!circle) return;
+          if (phase === 0) { circle.textContent = "Inhala (4s)"; circle.style.transform = "scale(1.16)"; }
+          else if (phase === 1) { circle.textContent = "Mantén (7s)"; circle.style.transform = "scale(1.16)"; }
+          else { circle.textContent = "Exhala (8s)"; circle.style.transform = "scale(0.88)"; }
+          phase = (phase + 1) % 3;
+        }
+        runB(); breathInterval = setInterval(runB, 4200);
+
+        document.getElementById("rescueAiBtn").addEventListener("click", async function () {
+          var box = document.getElementById("rescueAiBox");
+          box.innerHTML = loadingHtml("Preparando intervención serena…");
+          try {
+            var txt = await callGemini("Estoy frente a un impulso fuerte o tentación ahora mismo. Dame una intervención serena de 2 minutos: recordatorio breve de dignidad sin condena paralizante, una acción física inmediata para los próximos 60 segundos y una encomienda/oración corta opcional.");
+            box.innerHTML = '<div class="ai-output">' + renderMarkdownLite(txt) + '</div>';
+          } catch (e) {
+            box.innerHTML = formatAiErrorHtml(e, "No se pudo conectar ahora. Respira 4-7-8, deja el celular en otro cuarto y sal de la habitación 5 minutos.");
+          }
+        });
+        document.getElementById("confirmVictoryBtn").addEventListener("click", function () {
+          state.victories = (state.victories || 0) + 1;
+          saveState(); renderInicio(); closeModal(); toast("Victoria registrada. La firmeza acaba de ganar.");
+        });
+      }
+
+      /* ============ EVENT LISTENERS ============ */
+      document.addEventListener("click", function (e) {
+        var vBtn = e.target.closest("[data-view]");
+        if (vBtn) { switchView(vBtn.getAttribute("data-view")); return; }
+        var goBtn = e.target.closest("[data-go]");
+        if (goBtn) { switchView(goBtn.getAttribute("data-go")); return; }
+        var dc = e.target.closest("[data-dcheck]");
+        if (dc) { var id = dc.getAttribute("data-dcheck"), d = ensureDaily(todayKey()); d.checks[id] = !d.checks[id]; saveState(); renderInicio(); return; }
+        var sc = e.target.closest("[data-scheck]");
+        if (sc) { var sid = sc.getAttribute("data-scheck"); state.setupDone[sid] = !state.setupDone[sid]; saveState(); renderArranque(); renderInicio(); return; }
+        var bt = e.target.closest("[data-btoggle]");
+        if (bt) { var bo = state.weekBlocks.find(function (x) { return x.id === bt.getAttribute("data-btoggle"); }); if (bo) { bo.done = !bo.done; saveState(); renderUNAM(); renderInicio(); } return; }
+        var tc = e.target.closest("[data-tcycle]");
+        if (tc) { var to = state.topics.find(function (x) { return x.id === tc.getAttribute("data-tcycle"); }); if (to) { to.status = to.status === "rojo" ? "amarillo" : (to.status === "amarillo" ? "verde" : "rojo"); saveState(); renderUNAM(); } return; }
+        var tr = e.target.closest("[data-treview]");
+        if (tr) { var t2 = state.topics.find(function (x) { return x.id === tr.getAttribute("data-treview"); }); if (t2) { t2.count = (t2.count || 0) + 1; t2.last = todayKey().slice(5); saveState(); renderUNAM(); toast("Repaso sumado."); } return; }
+        var pd = e.target.closest("[data-pdel]");
+        if (pd) { state.problems = state.problems.filter(function (x) { return x.id !== pd.getAttribute("data-pdel"); }); saveState(); renderUNAM(); return; }
+        var dd = e.target.closest("[data-ddel]");
+        if (dd) { var pts = dd.getAttribute("data-ddel").split(":"); state.dopamenu[pts[0]].splice(Number(pts[1]), 1); saveState(); renderDopamenu(); renderPrintPoster(); return; }
+        var da = e.target.closest("[data-dadd]");
+        if (da) {
+          var key = da.getAttribute("data-dadd");
+          openModal("Añadir a " + key, '<form id="ndForm" style="display:flex;flex-direction:column;gap:10px;"><input type="text" id="ndTxt" placeholder="Nueva opción sana…" required /><button type="submit" class="btn gold">Guardar</button></form>');
+          document.getElementById("ndForm").addEventListener("submit", function (ev) { ev.preventDefault(); state.dopamenu[key].push(document.getElementById("ndTxt").value.trim()); saveState(); renderDopamenu(); renderPrintPoster(); closeModal(); });
+          return;
+        }
+        var rd = e.target.closest("[data-rdel]");
+        if (rd) { state.rules = state.rules.filter(function (x) { return x.id !== rd.getAttribute("data-rdel"); }); saveState(); renderDopamenu(); renderPrintPoster(); return; }
+        var fv = e.target.closest("[data-five]");
+        if (fv) { var fid = fv.getAttribute("data-five"); state.fiveDone[fid] = !state.fiveDone[fid]; saveState(); renderEnergia(); return; }
+      });
+
+      document.getElementById("desktopThemeBtn").addEventListener("click", function () { state.theme = state.theme === "light" ? "dark" : "light"; saveState(); applyTheme(); });
+      document.getElementById("mobileThemeBtn").addEventListener("click", function () { state.theme = state.theme === "light" ? "dark" : "light"; saveState(); applyTheme(); });
+      document.getElementById("mobileMenuBtn").addEventListener("click", function () { document.getElementById("mobileDrawer").classList.add("open"); });
+      document.getElementById("mobileMoreBtn").addEventListener("click", function () { document.getElementById("mobileDrawer").classList.add("open"); });
+      document.getElementById("closeDrawerBtn").addEventListener("click", function () { document.getElementById("mobileDrawer").classList.remove("open"); });
+      document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+      document.getElementById("modalBackdrop").addEventListener("click", function (e) { if (e.target.id === "modalBackdrop") closeModal(); });
+      document.getElementById("openRescueBtn").addEventListener("click", openRescueModal);
+
+      // Quotes & AI Home Reflection
+      document.getElementById("quoteCatFilters").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-qcat]"); if (!b) return;
+        state.quoteCat = b.getAttribute("data-qcat"); state.quoteIndex = 0;
+        document.querySelectorAll("#quoteCatFilters .filter-chip").forEach(function (c) { c.classList.toggle("active", c === b); });
+        saveState(); renderInicio();
+      });
+      document.getElementById("nextQuoteBtn").addEventListener("click", function () { state.quoteIndex++; saveState(); renderInicio(); });
+      document.getElementById("copyQuoteBtn").addEventListener("click", function () { if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById("quoteText").textContent); toast("Frase copiada."); });
+      document.getElementById("homeAiReflectBtn").addEventListener("click", async function () {
+        var box = document.getElementById("homeAiReflectBox");
+        box.innerHTML = loadingHtml("Redactando reflexión filosófica para hoy…");
+        try {
+          var txt = await callGemini("Genera una reflexión filosófica breve del día para Jahaziel que cruce: 1) un principio filosófico clásico o estoico, 2) sabiduría de fe cristiana sobria, y 3) una acción neurocognitiva concreta para hoy según su contexto actual.");
+          box.innerHTML = '<div class="ai-output">' + renderMarkdownLite(txt) + '</div>';
+        } catch (e) {
+          box.innerHTML = formatAiErrorHtml(e, "No se pudo conectar con Gemini API en este momento. Intenta de nuevo en unos segundos.");
+        }
+      });
+
+      // Hemingway
+      document.getElementById("homeHemingwayInput").addEventListener("input", function (e) {
+        state.hemingway = e.target.value; saveState();
+        document.getElementById("hemingwaySavedLbl").textContent = "Guardado ✓";
+      });
+
+      // Encyclopedia filters
+      document.getElementById("encFilters").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ecat]"); if (!b) return;
+        encFilter = b.getAttribute("data-ecat");
+        document.querySelectorAll("#encFilters .filter-chip").forEach(function (c) { c.classList.toggle("active", c === b); });
+        renderFilosofia();
+      });
+
+      // Mentor IA Chat
+      document.getElementById("mentorChips").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-prompt]"); if (!b) return;
+        document.getElementById("chatInput").value = b.getAttribute("data-prompt");
+        document.getElementById("chatInput").focus();
+      });
+      document.getElementById("clearChatBtn").addEventListener("click", function () {
+        state.chatHistory = [{ role: "model", text: "Historial limpiado. Cuando quieras, retomamos con claridad." }];
+        saveState(); renderChat();
+      });
+      document.getElementById("chatForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var input = document.getElementById("chatInput"), q = input.value.trim();
+        if (!q) return;
+        input.value = "";
+        state.chatHistory.push({ role: "user", text: q });
+        renderChat();
+        var sendBtn = document.getElementById("chatSendBtn");
+        sendBtn.disabled = true;
+        var temp = document.createElement("div");
+        temp.className = "chat-msg ai";
+        temp.innerHTML = '<span class="ai-loading"><span class="ai-dot"></span><span class="ai-dot"></span><span class="ai-dot"></span>Pensando en frío…</span>';
+        document.getElementById("chatMessages").appendChild(temp);
+        document.getElementById("chatMessages").scrollTop = document.getElementById("chatMessages").scrollHeight;
+        try {
+          var ans = await callGemini(q, state.chatHistory.slice(0, -1));
+          state.chatHistory.push({ role: "model", text: ans });
+          saveState(); renderChat();
+        } catch (err) {
+          if (err && err.code === "NO_KEY") {
+            state.chatHistory.push({ role: "model", text: "Aún no has configurado tu API key de Gemini en este dispositivo. Ve a **Perfil y Respaldo → Mentor IA · Gemini API (local)** para pegarla y activar el chat en vivo." });
+          } else {
+            state.chatHistory.push({ role: "model", text: (err && err.userMessage) ? err.userMessage : "Hubo un problema temporal al conectar con la Gemini API. Por favor intenta de nuevo." });
+          }
+          renderChat();
+        } finally {
+          sendBtn.disabled = false;
+        }
+      });
+
+      // Setup focus
+      document.getElementById("focusTop3Btn").addEventListener("click", function (e) {
+        focusTop3 = !focusTop3; e.target.classList.toggle("gold", focusTop3);
+        e.target.textContent = focusTop3 ? "Mostrando próximos 3" : "Modo Enfoque: Próximos 3";
+        renderArranque();
+      });
+
+      // UNAM Timer & AI
+      document.getElementById("timerModes").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-tmin]"); if (!b) return;
+        if (fTimer.id) { clearInterval(fTimer.id); fTimer.running = false; }
+        fTimer.mins = Number(b.getAttribute("data-tmin")); fTimer.name = b.getAttribute("data-tname"); fTimer.left = fTimer.mins * 60;
+        document.querySelectorAll("#timerModes .filter-chip").forEach(function (c) { c.classList.toggle("active", c === b); });
+        renderTimer();
+      });
+      document.getElementById("timerToggleBtn").addEventListener("click", function () {
+        if (fTimer.running) { clearInterval(fTimer.id); fTimer.running = false; }
+        else {
+          fTimer.running = true;
+          fTimer.id = setInterval(function () {
+            if (fTimer.left <= 0) { clearInterval(fTimer.id); fTimer.running = false; state.extraStudyHours = Math.round(((state.extraStudyHours || 0) + fTimer.mins / 60) * 10) / 10; saveState(); renderUNAM(); renderInicio(); toast("¡Bloque completado! Escribe tu Puente de Hemingway."); }
+            else { fTimer.left--; renderTimer(); }
+          }, 1000);
+        }
+        renderTimer();
+      });
+      document.getElementById("timerResetBtn").addEventListener("click", function () { if (fTimer.id) clearInterval(fTimer.id); fTimer.running = false; fTimer.left = fTimer.mins * 60; renderTimer(); });
+      document.getElementById("timerSaveBtn").addEventListener("click", function () {
+        var el = (fTimer.mins * 60) - fTimer.left;
+        if (el < 60) { toast("Estudia al menos 1 minuto para guardar."); return; }
+        state.extraStudyHours = Math.round(((state.extraStudyHours || 0) + el / 3600) * 10) / 10;
+        fTimer.left = fTimer.mins * 60; if (fTimer.id) clearInterval(fTimer.id); fTimer.running = false;
+        saveState(); renderUNAM(); renderInicio(); toast("Horas guardadas.");
+      });
+      document.getElementById("resetWeekBlocksBtn").addEventListener("click", function () { state.weekBlocks.forEach(function (b) { b.done = false; }); state.extraStudyHours = 0; saveState(); renderUNAM(); renderInicio(); });
+      document.getElementById("retroSubjectFilter").addEventListener("change", function (e) { retroSubjectFilter = e.target.value; renderUNAM(); });
+      document.querySelectorAll("[data-rcolor]").forEach(function (b) {
+        b.addEventListener("click", function () { retroColorFilter = b.getAttribute("data-rcolor"); document.querySelectorAll("[data-rcolor]").forEach(function (x) { x.classList.toggle("active", x === b); }); renderUNAM(); });
+      });
+      document.getElementById("openAddTopicBtn").addEventListener("click", function () {
+        openModal("+ Añadir tema de Área 3", '<form id="ntForm" style="display:flex;flex-direction:column;gap:10px;"><select id="ntS">' + UNAM_SUBJECTS.map(function (s) { return '<option>' + s + '</option>'; }).join("") + '</select><input type="text" id="ntT" placeholder="Tema" required /><select id="ntSt"><option value="rojo">Rojo</option><option value="amarillo">Amarillo</option><option value="verde">Verde</option></select><button type="submit" class="btn unam">Guardar</button></form>');
+        document.getElementById("ntForm").addEventListener("submit", function (ev) { ev.preventDefault(); state.topics.push({ id: uid("t"), subject: document.getElementById("ntS").value, topic: document.getElementById("ntT").value.trim(), status: document.getElementById("ntSt").value, count: 0, last: "" }); saveState(); renderUNAM(); closeModal(); });
+      });
+      document.getElementById("openAddProblemBtn").addEventListener("click", function () {
+        openModal("+ Añadir Problema Favorito", '<form id="npForm" style="display:flex;flex-direction:column;gap:10px;"><textarea id="npT" placeholder="Pregunta guía…" required></textarea><button type="submit" class="btn gold">Guardar</button></form>');
+        document.getElementById("npForm").addEventListener("submit", function (ev) { ev.preventDefault(); state.problems.push({ id: uid("p"), text: document.getElementById("npT").value.trim() }); saveState(); renderUNAM(); closeModal(); });
+      });
+      document.getElementById("aiDesignBlockBtn").addEventListener("click", async function () {
+        var box = document.getElementById("unamAiBox"); box.innerHTML = loadingHtml("Diseñando bloque de 2 h…");
+        try { var txt = await callGemini("Diseña un bloque de estudio activo de 2 horas para UNAM Área 3 basado en mis temas en rojo y amarillo actuales. Divide los 120 minutos paso a paso y propón un posible Puente de Hemingway al final."); box.innerHTML = '<div class="ai-output">' + renderMarkdownLite(txt) + '</div>'; }
+        catch (e) { box.innerHTML = formatAiErrorHtml(e, "Error temporal al conectar con IA."); }
+      });
+      document.getElementById("aiDiagnoseRetroBtn").addEventListener("click", async function () {
+        var box = document.getElementById("unamAiBox"); box.innerHTML = loadingHtml("Diagnosticando tu tabla…");
+        try { var txt = await callGemini("Diagnostica brevemente mi Tabla de Repaso Retrospectiva de Área 3. Identifica qué debería priorizar esta semana y qué hábito evita la ilusión de competencia."); box.innerHTML = '<div class="ai-output">' + renderMarkdownLite(txt) + '</div>'; }
+        catch (e) { box.innerHTML = formatAiErrorHtml(e, "Error temporal al conectar con IA."); }
+      });
+
+      // God section & AI Accountability
+      document.getElementById("godTimerStartBtn").addEventListener("click", function (e) {
+        if (gTimer.running) { clearInterval(gTimer.id); gTimer.running = false; e.target.textContent = "Iniciar cita"; }
+        else { gTimer.running = true; e.target.textContent = "Pausar"; gTimer.id = setInterval(function () { if (gTimer.left <= 0) { clearInterval(gTimer.id); gTimer.running = false; e.target.textContent = "Iniciar cita"; toast("Cita con Dios completada."); } else gTimer.left--; document.getElementById("godTimerDisp").textContent = pad2(Math.floor(gTimer.left / 60)) + ":" + pad2(gTimer.left % 60); }, 1000); }
+      });
+      document.getElementById("godTimerResetBtn").addEventListener("click", function () { if (gTimer.id) clearInterval(gTimer.id); gTimer.running = false; gTimer.left = 960; document.getElementById("godTimerDisp").textContent = "16:00"; document.getElementById("godTimerStartBtn").textContent = "Iniciar cita"; });
+      document.getElementById("godMarkTodayBtn").addEventListener("click", function () { ensureDaily(todayKey()).checks.dios = true; saveState(); renderInicio(); renderDios(); toast("Cita con Dios marcada hoy."); });
+      document.getElementById("godJournalForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.godJournal.push({ date: todayKey(), passage: document.getElementById("gjPassage").value.trim(), line: document.getElementById("gjGratitud").value.trim() + " | " + document.getElementById("gjSinceridad").value.trim() + " | " + document.getElementById("gjLine").value.trim() });
+        e.target.reset(); saveState(); renderDios(); toast("Cita registrada.");
+      });
+      document.getElementById("aiAccountabilityBtn").addEventListener("click", async function () {
+        state.profile.mentor = document.getElementById("accMentor").value.trim();
+        state.accPrayer = document.getElementById("accPrayer").value.trim();
+        saveState();
+        var box = document.getElementById("godAiBox"); box.innerHTML = loadingHtml("Estructurando rendición de cuentas…");
+        try {
+          var txt = await callGemini("Redacta un mensaje breve, sobrio, honesto y sin rodeos para compartir con mi persona de confianza (" + (state.profile.mentor || "mentor o amigo de fe") + ") esta semana. Incluye mis datos reales y añade 3 preguntas de autoexamen. Nota adicional: " + (state.accPrayer || "ninguna"));
+          box.innerHTML = '<div class="ai-output">' + renderMarkdownLite(txt) + '</div>';
+        } catch (e) { box.innerHTML = formatAiErrorHtml(e, "Error temporal al conectar con IA."); }
+      });
+
+      // Dopamenu & Rules AI
+      document.getElementById("pickRandomDopaBtn").addEventListener("click", function () {
+        var all = [].concat(state.dopamenu.entradas || [], state.dopamenu.platos || []);
+        document.getElementById("randomDopaText").textContent = all[Math.floor(Math.random() * all.length)] || "Agua fría";
+        document.getElementById("randomDopaBanner").style.display = "block";
+      });
+      document.getElementById("closeRandomDopaBtn").addEventListener("click", function () { document.getElementById("randomDopaBanner").style.display = "none"; });
+      document.getElementById("openAddRuleBtn").addEventListener("click", function () {
+        openModal("+ Añadir regla Si…, entonces…", '<form id="nrForm" style="display:flex;flex-direction:column;gap:10px;"><input type="text" id="nrSi" placeholder="SI…" required /><textarea id="nrEn" placeholder="ENTONCES…" required></textarea><button type="submit" class="btn gold">Guardar</button></form>');
+        document.getElementById("nrForm").addEventListener("submit", function (ev) { ev.preventDefault(); state.rules.push({ id: uid("r"), si: document.getElementById("nrSi").value.trim(), entonces: document.getElementById("nrEn").value.trim() }); saveState(); renderDopamenu(); renderPrintPoster(); closeModal(); });
+      });
+      document.getElementById("aiSuggestDopaBtn").addEventListener("click", async function () {
+        var box = document.getElementById("dopaAiBox"); box.innerHTML = loadingHtml("Sugiriendo entradas saludables…");
+        try { var txt = await callGemini("Sugiere 5 entradas rápidas y saludables (5–10 min, sin pantalla) para el Dopamenu de Jahaziel que lo ayuden a recuperar claridad entre bloques de estudio."); box.innerHTML = '<div class="ai-output">' + renderMarkdownLite(txt) + '</div>'; }
+        catch (e) { box.innerHTML = formatAiErrorHtml(e, "Error temporal al conectar con IA."); }
+      });
+      document.getElementById("aiGenRuleBtn").addEventListener("click", async function () {
+        var trig = document.getElementById("aiTriggerInput").value.trim();
+        if (!trig) { toast("Escribe primero un disparador real."); return; }
+        var box = document.getElementById("ruleAiBox"); box.innerHTML = loadingHtml("Formulando regla en frío…");
+        try { var txt = await callGemini("Convierte este disparador real en una regla exacta 'SI…, ENTONCES…' con acción física inmediata y una recomendación breve para preparar el entorno: " + trig); box.innerHTML = '<div class="ai-output">' + renderMarkdownLite(txt) + '</div>'; }
+        catch (e) { box.innerHTML = formatAiErrorHtml(e, "Error temporal al conectar con IA."); }
+      });
+
+      // Energy & AI Audit
+      document.getElementById("gymForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.gymLogs.push({ date: document.getElementById("gymDate").value, mins: Number(document.getElementById("gymMins").value), sleep: Number(document.getElementById("gymSleep").value), energy: Number(document.getElementById("gymEnergy").value), sun: document.getElementById("gymSun").checked });
+        e.target.reset(); saveState(); renderEnergia(); toast("Sesión registrada.");
+      });
+      document.getElementById("fiveResetBtn").addEventListener("click", function () { state.fiveDone = {}; saveState(); renderEnergia(); });
+      document.getElementById("aiAuditEnergyBtn").addEventListener("click", async function () {
+        var box = document.getElementById("energyAiBox"); box.innerHTML = loadingHtml("Auditando energía, sueño y gym…");
+        try { var txt = await callGemini("Audita mi transición de 3 h de gym a 75–90 min enfocados junto con mis promedios de sueño, luz solar y energía mental. Dame recomendaciones prácticas para sostener claridad mental en Área 3."); box.innerHTML = '<div class="ai-output">' + renderMarkdownLite(txt) + '</div>'; }
+        catch (e) { box.innerHTML = formatAiErrorHtml(e, "Error temporal al conectar con IA."); }
+      });
+
+      // Profile & Backup
+      document.getElementById("profileForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        state.profile.name = document.getElementById("pfName").value.trim() || "Jahaziel";
+        state.profile.career = document.getElementById("pfCareer").value.trim();
+        state.profile.weekGoal = Number(document.getElementById("pfWeekGoal").value) || 10;
+        state.profile.bedtime = document.getElementById("pfBedtime").value;
+        state.profile.mentor = document.getElementById("pfMentor").value.trim();
+        saveState(); renderAll(); toast("Perfil guardado.");
+      });
+      document.getElementById("pfDarkBtn").addEventListener("click", function () { state.theme = "dark"; saveState(); applyTheme(); });
+      document.getElementById("pfLightBtn").addEventListener("click", function () { state.theme = "light"; saveState(); applyTheme(); });
+      document.getElementById("exportJsonBtn").addEventListener("click", function () {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = "forja-jahaziel-v3-" + todayKey() + ".json"; a.click(); URL.revokeObjectURL(url);
+      });
+      document.getElementById("importJsonBtn").addEventListener("click", function () { document.getElementById("importFileInput").click(); });
+      document.getElementById("importFileInput").addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0]; if (!f) return;
+        var r = new FileReader();
+        r.onload = function () { try { state = mergeState(JSON.parse(String(r.result))); saveState(); renderAll(); toast("Respaldo importado."); } catch (err) { toast("JSON inválido."); } };
+        r.readAsText(f);
+      });
+      document.getElementById("openResetConfirmBtn").addEventListener("click", function () {
+        openModal("Reiniciar FORJA v3", '<p style="font-size:0.84rem;color:var(--muted);">Esta acción borra los registros del sistema en este dispositivo (tu API key local de Gemini se conserva salvo que la borres en Perfil).</p><div class="btn-row" style="justify-content:flex-end;margin-top:12px;"><button class="btn" id="cReset">Cancelar</button><button class="btn coral" id="yReset">Sí, reiniciar</button></div>');
+        document.getElementById("cReset").addEventListener("click", closeModal);
+        document.getElementById("yReset").addEventListener("click", function () { state = defaultState(); saveState(); renderAll(); closeModal(); toast("Sistema reiniciado."); });
+      });
+
+      // Gemini API local configuration
+      document.getElementById("geminiConfigForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var k = document.getElementById("pfApiKey").value.trim();
+        var m = document.getElementById("pfGeminiModel").value.trim() || DEFAULT_GEMINI_MODEL;
+        try {
+          if (k) localStorage.setItem(API_KEY_STORE, k);
+          else localStorage.removeItem(API_KEY_STORE);
+          localStorage.setItem(MODEL_STORE, m);
+        } catch (err) {}
+        renderGeminiConfig();
+        toast(k ? "Clave de Gemini guardada localmente." : "Modelo guardado (sin clave configurada).");
+      });
+      document.getElementById("toggleApiKeyBtn").addEventListener("click", function (e) {
+        var inp = document.getElementById("pfApiKey");
+        var show = inp.type === "password";
+        inp.type = show ? "text" : "password";
+        e.target.textContent = show ? "Ocultar" : "Ver";
+      });
+      document.getElementById("clearApiKeyBtn").addEventListener("click", function () {
+        try { localStorage.removeItem(API_KEY_STORE); } catch (err) {}
+        document.getElementById("pfApiKey").value = "";
+        renderGeminiConfig();
+        toast("Clave local eliminada.");
+      });
+
+      // Hash routing for manifest shortcuts
+      var initialHash = (window.location.hash || "").replace(/^#/, "");
+      renderAll();
+      if (initialHash && document.getElementById("view-" + initialHash)) {
+        switchView(initialHash);
+      }
+
+      document.addEventListener("DOMContentLoaded", syncLucide);
+      window.addEventListener("load", syncLucide);
+
+      // PWA: Service Worker registration & install flow
+      var pwaPill = document.getElementById("pwaStatusPill");
+      var pwaDesc = document.getElementById("pwaStatusDesc");
+      var installBtn = document.getElementById("installAppBtn");
+      var deferredPrompt = null;
+
+      function isStandaloneMode() {
+        return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      }
+
+      function updatePwaUI() {
+        if (!pwaPill || !installBtn) return;
+        if (isStandaloneMode()) {
+          pwaPill.textContent = "Instalada";
+          pwaPill.className = "pill green";
+          installBtn.textContent = "App instalada";
+          installBtn.disabled = true;
+          if (pwaDesc) pwaDesc.textContent = "FORJA v3 ya está instalada en tu dispositivo y funciona sin conexión tras la primera carga (el Mentor IA requiere internet).";
+        } else if (deferredPrompt) {
+          pwaPill.textContent = "Lista para instalar";
+          pwaPill.className = "pill gold";
+          installBtn.textContent = "Instalar app";
+          installBtn.disabled = false;
+        } else {
+          pwaPill.textContent = "Instalación manual";
+          pwaPill.className = "pill unam";
+          installBtn.textContent = "Instalar app";
+          installBtn.disabled = false;
+        }
+      }
+
+      var canUseSW = (
+        "serviceWorker" in navigator &&
+        (window.location.protocol === "https:" ||
+         window.location.hostname === "localhost" ||
+         window.location.hostname === "127.0.0.1")
+      );
+      if (canUseSW) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        updatePwaUI();
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener("click", function () {
+          if (isStandaloneMode()) return;
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.finally(function () {
+              deferredPrompt = null;
+              updatePwaUI();
+            });
+          } else {
+            openModal(
+              "Instalar FORJA v3",
+              '<p style="font-size:0.86rem;color:var(--text-2);margin:0 0 10px;">Si el botón directo aún no aparece en tu navegador, instálala así:</p>' +
+              '<ul style="font-size:0.84rem;color:var(--text-2);padding-left:18px;margin:0 0 10px;">' +
+              '<li><strong>Android (Chrome):</strong> menú <strong>⋮ → Instalar aplicación</strong> (o <em>Agregar a la pantalla principal</em>).</li>' +
+              '<li><strong>iPhone (Safari):</strong> botón <strong>Compartir → Agregar a pantalla de inicio</strong>.</li>' +
+              '</ul>'
+            );
+          }
+        });
+      }
+
+      window.addEventListener("appinstalled", function () {
+        deferredPrompt = null;
+        updatePwaUI();
+        toast("FORJA v3 instalada correctamente.");
+      });
+
+      updatePwaUI();
+    })();
+  </script>
+</body>
+</html>
